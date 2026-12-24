@@ -1,0 +1,42 @@
+# TheA1200 stick
+
+Notes, configs and helper scripts for a USB stick for the TheA1200 (Retro
+Games Ltd, Amiberry-based, firmware 1.0.5): Workbench 3.2.2 with RTG, a
+collection of WHDLoad games and demos, music, and switchable emulator
+profiles.
+
+Nothing here is the Amiga software itself. No ROMs, disk images, games or
+demos are included, and `.gitignore` keeps them out.
+
+## Layout
+
+- `profiles/` the emulator profiles, the `Use...` switch scripts and a
+  README that is also copied to the stick.
+- `cfg-variants/` the configurations tried while tuning performance.
+- `docs/Demos-to-watch.txt` a list of demos with how well each runs.
+- `find-unfriendly-units.py`, `make-missing-icons.py`, `pack-units.sh`,
+  `apply-glow-drawers.py` prepare the game collection for an exFAT stick
+  (illegal names, missing icons, GlowIcons drawer icons).
+- `write-image.sh` writes a prepared exFAT disk image to the stick with `dd`.
+  Read it before running it: it uses `sudo` and writes to a raw disk.
+
+## How profiles work
+
+The stick holds one system disk, `thea1200_wb322.vhd`. The machine reads the
+configuration file `thea1200_wb322.cfg` next to it when the disk starts from
+the Carousel. Each `Use...` script copies one profile over that file. The
+change applies the next time the disk is started from the Carousel; a soft
+reset is not enough.
+
+## Findings
+
+- The JIT caused crackling music. A 68040 without JIT plays modules cleanly.
+- Old demos run best with relaxed blitter settings and frame skipping.
+  Frame skipping, not the RTG card, was the main cost on the RTG demo profile.
+- The firmware's Amiberry is older than current releases. A few demos crash
+  at the end; newer Amiberry builds are expected to behave better.
+- The stick uses exFAT with 16 KB clusters. macOS adds hidden `._*` files
+  when copying; delete them before ejecting.
+
+Based on the community configurator by Wolfgang Kierdorf
+(https://github.com/RetroIsTheNewBlack/thea1200).

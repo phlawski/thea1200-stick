@@ -1,0 +1,22 @@
+# Ignore everything by default; allow only the useful, small files below.
+/*
+!/.gitignore
+!/README.md
+!/profiles/
+!/cfg-variants/
+!/docs/
+!/*.py
+!/*.sh
+!/excludes.txt
+!/units.txt
+
+# Temporary helper, already used
+profiles/AddStuffAssign
+
+# Never commit these, even inside allowed folders
+*.img
+*.vhd
+*.lha
+*.info
+.DS_Store
+._*
