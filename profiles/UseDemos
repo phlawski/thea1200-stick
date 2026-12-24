@@ -1,0 +1,3 @@
+; Switch TheA1200 profile: ECS demos (68020, no RTG)
+Copy USB:Profiles/wb322_demos.cfg TO USB:thea1200_wb322.cfg
+RequestChoice >NIL: "TheA1200 profile" "ECS demos (68020, no RTG)*NReboot and start Workbench from the Carousel to apply." "OK"

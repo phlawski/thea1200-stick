@@ -1,0 +1,3 @@
+; Switch TheA1200 profile: ECS demos on 68040, no JIT (RTG, big RAM)
+Copy USB:Profiles/wb322_demos68040.cfg TO USB:thea1200_wb322.cfg
+RequestChoice >NIL: "TheA1200 profile" "ECS demos on 68040, no JIT (RTG, big RAM)*NReboot and start Workbench from the Carousel to apply." "OK"
