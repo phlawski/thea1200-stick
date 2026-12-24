@@ -1,0 +1,61 @@
+Demos to watch on TheA1200
+==========================
+
+A short list for showing friends. All are classic ECS/OCS demos from the
+WHDLoad collection, in USB:Stuff/Demos/WhdLoad/ECS-OCS/<first letter>/ and
+start from iGame or by double-clicking the demo's icon.
+
+Profile: boot thea1200_wb322 from the Carousel with the UseDemosRTG profile
+(see USB:Profiles/README.txt). Scores are how well it runs on the TheA1200
+(smoothness, sound, no crashes), NOT how good the demo is.
+
+Runs perfectly (10/10)
+----------------------
+Demo                           Group        Year  Notes
+-----------------------------  -----------  ----  --------------------------
+Arte                           Sanity       1993
+Elysium                        Sanity       1991  Music by Jester.
+Terminal Fuckup                Sanity       1993  Music by Jester.
+Odyssey                        Alcatraz     1991
+Lost World                     Balance      1992
+Wayfarer                       Spaceballs   1992
+Mental Hangover                Scoopex      1990
+Virtual Harmony                Impact       1994
+The Wall                       Kefrens      1990
+Mean Break Machine 2           Tetragon     1990
+Madness 2                      Anarchy      1991
+Megademo (Alcatraz)            Alcatraz     1988
+Megademo (Phenomena)           Phenomena    1989
+Megademo 2 (Rebels)            Rebels       1990  A very 80s feel.
+
+Good, with small problems
+-------------------------
+Demo                           Group        Year  Runs   Problem
+-----------------------------  -----------  ----  -----  ------------------
+State of the Art               Spaceballs   1992  9/10   Very good. A
+                                                         classic.
+Copper Master                  Angels       1990  8/10   Two or three
+                                                         slowdowns.
+Hardwired                      Crionics &   1991  10/10  Crashes at the
+                               Silents                   very end.
+Obvious Disaster               Phenomena    1990  10/10  Great demo and
+                                                         music, but it
+                                                         crashes.
+Rink A Dink                    Lemon        1993  6/10   Big slowdowns in
+                                                         some parts,
+                                                         especially
+                                                         plasma-like colours.
+
+Tips
+----
+* Start with Arte, Odyssey, Elysium or Terminal Fuckup: they run cleanly
+  all the way through.
+* Elysium and Terminal Fuckup have music by Jester. More of his modules are
+  in USB:Extras/Modules/Jester, to play in HippoPlayer.
+* Hardwired and Obvious Disaster are worth showing, but warn people that
+  they crash. Rink A Dink slows down in the plasma parts.
+* If a demo misbehaves, try the UseDemos profile (the strictest, closest to
+  a real A1200) and note the result.
+
+Not yet tried: the AGA demos in USB:Stuff/Demos/AGA Collection, and
+Megademo 7 (Kefrens).
