@@ -1,15 +1,23 @@
 # TheA1200 stick
 
 Notes, configs and helper scripts for a USB stick for the TheA1200 (Retro
-Games Ltd, Amiberry-based, firmware 1.0.5): Workbench 3.2.2 with RTG, a
-collection of WHDLoad games and demos, music, and switchable emulator
-profiles.
+Games Ltd, Amiberry-based, firmware 1.0.5): a clean Workbench 3.2.3 system
+disk built from your own AmigaOS 3.2 CD, with RTG, a collection of WHDLoad
+games and demos, music, and switchable emulator profiles.
+
+Start with [docs/TUTORIAL.md](docs/TUTORIAL.md): it builds the whole stick
+from an empty USB stick, an AmigaOS 3.2 CD and a CaffeineOS image. The games
+and demos are extracted with
+[amiga-pfs3-extract](https://github.com/phlawski/amiga-pfs3-extract).
 
 Nothing here is the Amiga software itself. No ROMs, disk images, games or
 demos are included, and `.gitignore` keeps them out.
 
 ## Layout
 
+- `docs/TUTORIAL.md` the step-by-step build guide.
+- `scripts/amiga/` the `Setup-System` and `Setup-Extras` scripts run inside
+  the emulated Amiga, and `scripts/prepare-stuff.sh` for the games tree.
 - `profiles/` the emulator profiles, the `Use...` switch scripts and a
   README that is also copied to the stick.
 - `cfg-variants/` the configurations tried while tuning performance.
@@ -22,8 +30,8 @@ demos are included, and `.gitignore` keeps them out.
 
 ## How profiles work
 
-The stick holds one system disk, `thea1200_wb322.vhd`. The machine reads the
-configuration file `thea1200_wb322.cfg` next to it when the disk starts from
+The stick holds a system disk, for example `thea1200_clean.vhd`. The machine
+reads the configuration file `thea1200_clean.cfg` next to it when the disk starts from
 the Carousel. Each `Use...` script copies one profile over that file. The
 change applies the next time the disk is started from the Carousel; a soft
 reset is not enough.

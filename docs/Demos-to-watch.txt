@@ -1,13 +1,18 @@
 Demos to watch on TheA1200
 ==========================
 
-A short list for showing friends. All are classic ECS/OCS demos from the
-WHDLoad collection, in USB:Stuff/Demos/WhdLoad/ECS-OCS/<first letter>/ and
-start from iGame or by double-clicking the demo's icon.
+A short list for showing friends. The demos come from the WHDLoad
+collection: ECS/OCS ones in USB:Stuff/Demos/WhdLoad/ECS-OCS/<first letter>/
+and AGA ones in USB:Stuff/Demos/WhdLoad/AGA/. They start from iGame or by
+double-clicking the demo's icon.
 
 Profile: boot thea1200_wb322 from the Carousel with the UseDemosRTG profile
-(see USB:Profiles/README.txt). Scores are how well it runs on the TheA1200
-(smoothness, sound, no crashes), NOT how good the demo is.
+for ECS demos and UseAGARTG for AGA demos (see USB:Profiles/README.txt).
+Scores are the author's subjective rating of how well a demo runs on the
+TheA1200 (smoothness, sound, no crashes), NOT how good the demo is. They
+are relative to how the same demo runs in Amiberry on a MacBook and on a
+real A600 with a PiStorm600, not to original hardware: most of these demos
+were not seen on a real Amiga back in the day. Tested on firmware 1.0.5.
 
 Runs perfectly (10/10)
 ----------------------
@@ -19,6 +24,7 @@ Terminal Fuckup                Sanity       1993  Music by Jester.
 Odyssey                        Alcatraz     1991
 Lost World                     Balance      1992
 Wayfarer                       Spaceballs   1992
+9 Fingers                      Spaceballs   1993
 Mental Hangover                Scoopex      1990
 Virtual Harmony                Impact       1994
 The Wall                       Kefrens      1990
@@ -27,6 +33,13 @@ Madness 2                      Anarchy      1991
 Megademo (Alcatraz)            Alcatraz     1988
 Megademo (Phenomena)           Phenomena    1989
 Megademo 2 (Rebels)            Rebels       1990  A very 80s feel.
+Megademo 7                     Kefrens      ?
+Megademo 8                     Kefrens      ?
+Enigma                         Phenomena    ?
+Jesus On E's                   ?            ?
+Roots 2                        ?            ?
+Infinite Dreams                Lunatics     ?     More of a music disk
+                                                  than a demo.
 
 Good, with small problems
 -------------------------
@@ -54,8 +67,24 @@ Tips
   in USB:Extras/Modules/Jester, to play in HippoPlayer.
 * Hardwired and Obvious Disaster are worth showing, but warn people that
   they crash. Rink A Dink slows down in the plasma parts.
-* If a demo misbehaves, try the UseDemos profile (the strictest, closest to
-  a real A1200) and note the result.
+* If a demo misbehaves, try the other demo profile (UseAGARTG for an ECS
+  demo, UseDemosRTG for an AGA one) and note the result. Cycle-exact
+  settings made no difference in testing.
 
-Not yet tried: the AGA demos in USB:Stuff/Demos/AGA Collection, and
-Megademo 7 (Kefrens).
+AGA demos (tested on the UseAGARTG profile)
+-------------------------------------------
+Use the UseAGARTG profile for AGA demos: 68020 with RTG and the large RAM,
+frame skipping, no JIT. A 68040 profile ran these much worse, and the
+JIT made things worse still.
+
+Demo                           Group        Year  Runs   Notes
+-----------------------------  -----------  ----  -----  ------------------
+Cuzco                          Oxygene      1994  10/10  Perfect.
+Crazy Sexy Cool                Essence      1995  9/10   One small slowdown
+                                                         (tested on an
+                                                         earlier profile).
+Origin                         Complex      1993  7/10   Slowdowns in the
+                                                         same two spots.
+
+Not yet tried: most of the other AGA demos in USB:Stuff/Demos/AGA
+Collection and WhdLoad/AGA.
