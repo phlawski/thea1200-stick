@@ -1,0 +1,24 @@
+; Setup-Extras
+; Optional programs for the clean Workbench 3.2.3 disk: ReqTools, HippoPlayer, SysInfo.
+; Run after Setup-System:   Execute Share:Setup-Extras
+; Directory Opus 5 has its own installer: open Share:dopus5 and double-click
+; "Install DOpus5" (choose to start it manually).
+
+If NOT EXISTS SYS:Programs
+  MakeDir SYS:Programs
+  Copy ENVARC:Sys/def_drawer.info TO SYS:Programs.info
+EndIf
+
+Copy Share:reqtools/libs/reqtools.library TO LIBS:
+Copy Share:reqtools/C/#? TO C:
+
+MakeDir SYS:Programs/HippoPlayer
+Copy Share:hippo/HippoPlayer SYS:Programs/HippoPlayer ALL CLONE
+Copy Share:hippo/HippoPlayer.info SYS:Programs/ CLONE
+Copy Share:hippo/HippoSupport/Libs/#? TO LIBS:
+
+MakeDir SYS:Programs/SysInfo
+Copy Share:SysInfo/SysInfo SYS:Programs/SysInfo ALL CLONE
+Copy Share:SysInfo/SysInfo.info SYS:Programs/ CLONE
+
+Echo "Done. Open the Programs drawer on the Workbench disk."

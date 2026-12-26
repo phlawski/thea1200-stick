@@ -5,6 +5,7 @@
 !/profiles/
 !/cfg-variants/
 !/docs/
+!/scripts/
 !/*.py
 !/*.sh
 !/excludes.txt

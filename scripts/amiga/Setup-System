@@ -1,0 +1,67 @@
+; Setup-System
+; One-time setup for a clean Workbench 3.2.3 system disk on the TheA1200.
+; Run it from a Shell:   Execute Share:Setup-System
+; Safe to run twice. Expects the Share: folder described in docs/TUTORIAL.md.
+
+Echo "1/6 Picasso96 (RTG)"
+If NOT EXISTS LIBS:Picasso96
+  MakeDir LIBS:Picasso96
+EndIf
+Copy Share:p96full/Picasso96Install/Libs/Picasso96API.library TO LIBS:
+Copy Share:p96full/Picasso96Install/Libs/Picasso96/rtg.library TO LIBS:Picasso96/
+Copy Share:p96full/Picasso96Install/Libs/Picasso96/uaegfx.card TO LIBS:Picasso96/
+Copy Share:p96full/Picasso96Install/Libs/Picasso96/emulation.library TO LIBS:Picasso96/
+Copy Share:p96full/Picasso96Install/Libs/Picasso96/fastlayers.library TO LIBS:Picasso96/
+Copy Share:p96full/Picasso96Install/Devs/Monitors/Picasso96 TO DEVS:Monitors/
+Copy Share:p96full/Picasso96Install/Devs/Monitors/Picasso96.info TO DEVS:Monitors/
+Copy Share:p96full/Picasso96Install/Prefs/Picasso96Mode TO SYS:Prefs/
+Copy Share:p96full/Picasso96Install/Prefs/Picasso96Mode.info TO SYS:Prefs/
+
+Echo "2/6 WHDLoad, Kickstart images and xadmaster"
+Copy Share:vendor/THEA1200/whdboot/WHDLoad TO C:
+If NOT EXISTS DEVS:Kickstarts
+  MakeDir DEVS:Kickstarts
+EndIf
+Copy Share:vendor/THEA1200/Kickstarts/#? TO DEVS:Kickstarts/
+Copy Share:xad/Libs/xadmaster.library TO LIBS:
+If NOT EXISTS LIBS:xad
+  MakeDir LIBS:xad
+EndIf
+Copy Share:xad/Libs/xad/#? TO LIBS:xad/
+Copy Share:xad/Libs/xadSpecial TO LIBS:xadSpecial ALL
+
+Echo "3/6 MUI 3.8 and NList (needed by iGame)"
+If NOT EXISTS SYS:MUI
+  MakeDir SYS:MUI
+  Copy Share:mui/mui/Libs TO SYS:MUI/Libs ALL
+  Copy Share:mui/mui/Libs/muimaster.library TO LIBS:
+  Copy Share:mui/mui/mui TO SYS:Prefs/MUI
+  Copy Share:mui/mui/Patterns TO SYS:MUI/Patterns ALL
+EndIf
+Assign MUI: SYS:MUI
+Assign LIBS: MUI:Libs ADD
+Copy Share:nlist/MCC_NList/Libs/MUI/AmigaOS3/#? TO MUI:Libs/mui/
+Copy Share:igame/render.library TO LIBS:
+Copy Share:igame/guigfx.library TO LIBS:
+Copy Share:igame/mui/#? TO MUI:Libs/mui/
+
+Echo "4/6 Startup: MUI: and Stuff: assigns"
+Search S:User-Startup "Assign MUI:" QUIET
+If WARN
+  Echo >>S:User-Startup ""
+  Echo >>S:User-Startup "; Added by Setup-System"
+  Echo >>S:User-Startup "Assign MUI: SYS:MUI"
+  Echo >>S:User-Startup "Assign LIBS: MUI:Libs ADD"
+  Echo >>S:User-Startup "Assign >NIL: EXISTS Stuff:"
+  Echo >>S:User-Startup "If WARN"
+  Echo >>S:User-Startup "  Assign Stuff: USB:Stuff DEFER"
+  Echo >>S:User-Startup "EndIf"
+EndIf
+
+Echo "5/6 Programs drawer with the drawer icon"
+If NOT EXISTS SYS:Programs
+  MakeDir SYS:Programs
+EndIf
+Copy ENVARC:Sys/def_drawer.info TO SYS:Programs.info
+
+Echo "6/6 Done. Reboot, then run Execute Share:Setup-Extras"
