@@ -54,3 +54,10 @@ reset is not enough.
 
 Based on the community configurator by Wolfgang Kierdorf
 (https://github.com/RetroIsTheNewBlack/thea1200).
+
+## Licence
+
+The scripts, profiles and documents in this repository are released under the
+MIT licence (see `LICENSE`). That covers only the files here: AmigaOS, the
+Kickstart ROMs, WHDLoad, CaffeineOS and every game and demo belong to their
+owners.
