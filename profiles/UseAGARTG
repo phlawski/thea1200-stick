@@ -1,0 +1,3 @@
+; Switch TheA1200 profile: AGA with RTG: 68020, no JIT (test)
+Copy USB:Profiles/wb322_agartg.cfg TO USB:thea1200_wb322.cfg
+RequestChoice >NIL: "TheA1200 profile" "AGA with RTG: 68020, no JIT (test)*NReboot and start Workbench from the Carousel to apply." "OK"

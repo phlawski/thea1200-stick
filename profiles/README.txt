@@ -1,76 +1,46 @@
-TheA1200 profiles for the Workbench 3.2.2 disk
-==============================================
+TheA1200 profiles
+=================
 
-All profiles use the same system disk, thea1200_wb322.vhd. A profile is just
-a configuration file (.cfg). The machine reads the file called
-thea1200_wb322.cfg (in the root of this stick) when it starts that disk from
-the Carousel. Changing the CPU, memory or graphics settings therefore means
-swapping that one file.
+A profile is a configuration file (.cfg). The box reads the file with the
+same name as the system disk, next to the disk, when the disk is started from
+the Carousel:
+
+    thea1200_clean.vhd   reads   thea1200_clean.cfg    (Workbench 3.2.3)
+    thea1200_wb322.vhd   reads   thea1200_wb322.cfg    (older disk, optional)
+
+Each Use... script copies one profile over that file.
 
 HOW TO SWITCH PROFILE
 ---------------------
 1. In Workbench, open USB:Profiles and double-click one of the Use... icons.
 2. A requester confirms which profile is now active.
-3. Go back to the Carousel (use the button on the box) and start
-   thea1200_wb322 again. A soft reset (Ctrl + both Amiga keys) is NOT enough:
-   the configuration is only read when the disk is started from the Carousel.
+3. Go back to the Carousel (use the button on the box) and start the disk
+   again. A soft reset (Ctrl + both Amiga keys) is NOT enough: the
+   configuration is only read when the disk is started from the Carousel.
 
-THE PROFILES
-------------
-Use68020         68020, no JIT. RTG graphics, 32-bit addressing, large RAM.
-                 Sound tweaks (no interpolation, no filter) and relaxed
-                 blitter timing. Smooth music, good everyday choice.
-                 This is the default.
+PROFILES FOR THE CLEAN DISK (thea1200_clean.vhd, Kickstart 47.115)
+------------------------------------------------------------------
+UseCleanDemosRTG   68020, no JIT, ECS chipset, RTG kept for Workbench, frame
+                   skipping and relaxed blitter timing. For ECS demos.
+UseCleanAGARTG     As above with the AGA chipset and heavier frame skipping.
+                   For AGA demos and games.
 
-Use68040         68040 with FPU and JIT. RTG, 8 MB graphics memory, large RAM.
-                 The fastest Workbench. Music may crackle on this one.
+PROFILES FOR THE OLDER DISK (thea1200_wb322.vhd, Kickstart 47.96)
+-----------------------------------------------------------------
+UseDemosRTG        ECS demos with RTG.
+UseAGARTG          AGA with RTG, 68020, no JIT.
+Use68040NoJIT      68040 with FPU and no JIT. A fast Workbench with clean music.
 
-Use68040NoJIT    As Use68040, but with the JIT turned off. Use it to find out
-                 whether the JIT is what makes the sound crackle. No sound
-                 tweaks.
-
-UseDemos         68020 in 24-bit mode, ECS chipset, no RTG, 2 MB chip RAM and
-                 8 MB fast RAM, frame skipping, blitter timing set to
-                 automatic. Closest to a real A1200. Best for old demos such
-                 as Batman Rises. Workbench has no high-colour RTG screens.
-
-UseDemosRTG      As Use68020, but with the ECS chipset. The same demo-friendly
-                 timing and frame skipping as UseDemos while keeping the RTG
-                 screens. Recommended for demos: it performs like UseDemos
-                 (tested with Desert Dream) and keeps the nice graphics.
-
-UseDemos68040    As Use68040NoJIT, plus ECS chipset, relaxed blitter timing and
-                 the sound tweaks from UseDemos. Demos on the faster 68040
-                 model while keeping RTG. Test profile (try Batman Rises).
-
-All profiles load the Kickstart 3.2 ROM from the stick (A1200.47.96.rom).
-
-WHAT WE LEARNED
----------------
-* The JIT is what made music crackle. A 68040 without JIT plays modules
-  cleanly, so Use68040NoJIT is the best everyday Workbench profile.
-* Old demos run best with demo timing: relaxed blitter settings and frame
-  skipping (gfx_framerate=2). Frame skipping was the main cost on
-  UseDemosRTG, not the RTG card. Use68040NoJIT was worse than UseDemos
-  for Desert Dream (UseDemos68040 is still untested).
-* Use68020 is a good all-round profile; UseDemos is the strictest, closest
-  to a real A1200 (no RTG, 24-bit addressing).
-
-FILES IN THIS FOLDER
---------------------
-wb322_68020.cfg, wb322_68040.cfg, wb322_68040nojit.cfg, wb322_demos.cfg,
-wb322_demosrtg.cfg, wb322_demos68040.cfg
-    The profiles themselves. The Use... scripts copy one of them over
-    USB:thea1200_wb322.cfg. You can edit these files on a computer.
-
-Use68020, Use68040, Use68040NoJIT, UseDemos, UseDemosRTG, UseDemos68040
-    The AmigaDOS scripts behind the icons. Each is three lines long and runs
-    through C:IconX.
+The Old folder holds earlier experiments that were replaced by the profiles
+above. They still work: copy one of the .cfg files over the active .cfg by
+hand if you want to try one.
 
 NOTES
 -----
-* The other disks in the root (thea1200_system, thea1200_work) have their own
-  configuration files and are not affected by these profiles.
-* The Carousel only finds a .cfg that has the same name as the .vhd it starts.
-* If something goes wrong, copy a profile over USB:thea1200_wb322.cfg by
-  hand (or on a computer).
+- The JIT caused crackling music on this machine, so every profile runs
+  without it.
+- An ECS profile refuses AGA software ("needs AGA chipset"): use an AGA
+  profile for AGA demos.
+- The CPU libraries from the AmigaOS 3.2 CD (68040.library and friends) made
+  a 68020 boot of the clean disk raise a Recoverable Alert, so they are not
+  installed. A 68040 profile for the clean disk is not available yet.

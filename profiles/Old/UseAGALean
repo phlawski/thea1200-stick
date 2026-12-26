@@ -1,0 +1,3 @@
+; Switch TheA1200 profile: AGA like a real A1200: 68020, no RTG (test)
+Copy USB:Profiles/Old/wb322_agalean.cfg TO USB:thea1200_wb322.cfg
+RequestChoice >NIL: "TheA1200 profile" "AGA like a real A1200: 68020, no RTG (test)*NReboot and start Workbench from the Carousel to apply." "OK"
