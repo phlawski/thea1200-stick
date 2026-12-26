@@ -10,6 +10,12 @@ from an empty USB stick, an AmigaOS 3.2 CD and a CaffeineOS image. The games
 and demos are extracted with
 [amiga-pfs3-extract](https://github.com/phlawski/amiga-pfs3-extract).
 
+**Work in progress.** This is a hobby project and it changes often. Much of
+it is experiments: profiles are tried, kept or thrown away, scripts are
+rewritten, and some steps in the tutorial have been done by hand but not yet
+run end to end. Expect rough edges, and check the commit history for what has
+changed. Reports and fixes are welcome.
+
 Nothing here is the Amiga software itself. No ROMs, disk images, games or
 demos are included, and `.gitignore` keeps them out.
 

@@ -10,7 +10,7 @@
 #
 # Usage: prepare-stuff.sh TREE GLOW_DIR BACKUP_TAR
 #   TREE        the extracted tree (the folder that holds Games and Demos)
-#   GLOW_DIR    the unpacked GlowIcons folder (contains Prefs/Env-Archive/Sys)
+#   GLOW_DIR    the GlowIcons3.2 folder unpacked from the CD's ADF/GlowIcons3.2.adf
 #   BACKUP_TAR  where to write the backup of the replaced drawer icons
 set -eu
 

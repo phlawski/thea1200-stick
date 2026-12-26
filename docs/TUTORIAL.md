@@ -26,44 +26,54 @@ downloads you are licensed to use.
 - An original AmigaOS 3.2 CD. Register it on the Hyperion site to download
   the 3.2.1, 3.2.2, 3.2.2.1 and 3.2.3 updates. The 3.2.3 package contains the
   newer Kickstart (47.115).
-- A CaffeineOS Storm image. It is only the source of the games and demos.
+- The CaffeineOS Storm disk image, downloaded from its project page. It is only
+  the source of the games and demos, and it needs about 64 GB of free disk
+  space as a file.
 - A Mac with [Amiberry](https://github.com/BlitterStudio/amiberry), Python 3,
   `lha`, and [amitools](https://github.com/cnvogelg/amitools)
   (`pip install amitools`, which provides `rdbtool` and `xdftool`).
 - Downloads for the post-install step (Section 5): Picasso96 2.0, MUI 3.8
   user package, the NList MUI classes, xadmaster, the iGame libraries,
-  HippoPlayer, SysInfo, ReqTools, Directory Opus 5 (optional), and the
-  GlowIcons set. WHDLoad and the Kickstart images for it come from the
+  HippoPlayer, SysInfo, ReqTools and Directory Opus 5 (optional). The Glow
+  icons are on the CD (see Section 6), so they need no download. WHDLoad and the Kickstart images for it come from the
   vendor's THEA1200 WHDLoad package.
 
 Make one working folder and keep everything in it, for example
 `~/thea1200-build/`. In the rest of this guide:
 
-    ~/thea1200-build/
-        cd/            AmigaOS3.2CD.iso and Install3.2.adf, extracted
-        updates/       the 3.2.x update archives, extracted
-        share/         shown inside the emulated Amiga as Share:
-        stuff/         the extracted games and demos, shown as Stuff:
-        system.img     the system disk you build in Section 4
+```
+~/thea1200-build/
+    cd/            the AmigaOS 3.2 CD, mounted here (not copied)
+    updates/       the 3.2.x update archives, extracted
+    share/         shown inside the emulated Amiga as Share:
+    stuff/         the extracted games and demos, shown as Stuff:
+    system.img     the system disk you build in Section 4
+```
 
 ## 2. Get the games and demos out of CaffeineOS
 
-CaffeineOS ships on an SD card image with a PFS3 partition, which macOS cannot
-mount. [amiga-pfs3-extract](https://github.com/phlawski/amiga-pfs3-extract)
+CaffeineOS is distributed as a disk image (`.img`, about 64 GB as a file) that
+is normally written to an SD card for a PiStorm. You do not need an SD card or
+a PiStorm: use the downloaded image file directly. It holds a PFS3 partition,
+which macOS cannot mount. [amiga-pfs3-extract](https://github.com/phlawski/amiga-pfs3-extract)
 reads it without any Amiga hardware:
 
-    python3 extract.py prepare CaffeineOS.img
-    rdbtool CaffeineOS_rdb.img info
-    rdbtool CaffeineOS_rdb.img export SDH1 sdh1.img
-    python3 extract.py extract sdh1.img -d Games Demos Music -o ~/thea1200-build/stuff
+```
+python3 extract.py prepare CaffeineOS.img
+rdbtool CaffeineOS_rdb.img info
+rdbtool CaffeineOS_rdb.img export SDH1 sdh1.img
+python3 extract.py extract sdh1.img -d Games Demos Music -o ~/thea1200-build/stuff
+```
 
 The output is a plain folder tree with `Games` and `Demos`, each full of
 WHDLoad "units" (one folder per game or demo, with its own icon).
 
 ## 3. Prepare the `Share:` folder
 
-The emulated Amiga cannot read the Mac clipboard, so everything it needs is
-passed through a shared folder. Put these into `~/thea1200-build/share/`:
+Amiberry can show a folder on your Mac as a drive inside the emulated Amiga.
+This guide uses one such shared folder, called `Share:`, to hand the Amiga
+everything it needs: the downloads and the setup scripts. You do not have to
+type long commands into the emulator; you run a script from the folder. Put these into `~/thea1200-build/share/`:
 
 | Folder | Contents |
 |---|---|
@@ -79,10 +89,13 @@ Copy `scripts/amiga/Setup-System` and `scripts/amiga/Setup-Extras` into
 `share/` too.
 
 Workbench hides any folder that has no matching `.info` file. Give every
-folder in `share/` a drawer icon from the Mac side, using the GlowIcons
-drawer (`Prefs/Env-Archive/Sys/def_drawer.info` in the GlowIcons download):
+folder in `share/` a drawer icon from the Mac side, using the Glow drawer
+from the CD (unpacked as described in Section 6; the file is
+`Prefs/Env-Archive/Sys/def_drawer.info`):
 
-    for d in */; do cp /path/to/def_drawer.info "${d%/}.info"; done
+```
+for d in */; do cp /path/to/def_drawer.info "${d%/}.info"; done
+```
 
 ## 4. Build the system disk in Amiberry
 
@@ -90,7 +103,9 @@ drawer (`Prefs/Env-Archive/Sys/def_drawer.info` in the GlowIcons download):
 
 Make a 2 GiB image with one bootable partition:
 
-    rdbtool -f -t DOS3 system.img create size=2Gi + init + add free name=DH0 bootable=true
+```
+rdbtool -f -t DOS3 system.img create size=2Gi + init + add free name=DH0 bootable=true
+```
 
 ### 4.2 The install configuration
 
@@ -101,12 +116,23 @@ In Amiberry create a configuration with:
   replaced by 47.115 after the update.
 - `system.img` as a hard file, bootable.
 - Four floppy drives, because the update asks for several disks.
-- The CD contents as a **read-only directory** hard drive named
+- The mounted CD (see below) as a **read-only directory** hard drive named
   `AmigaOS3.2CD`. The installer looks for that exact volume name. Amiberry's
   emulated CD drive gave only a black screen, so do not use it.
 - `share/` as a directory hard drive named `Share`.
 
-Unpack `Install3.2.adf` (from `AmigaOS-3.2-full.lha`) and put it in DF0.
+Mount the CD on the Mac. Put the disc in a drive, or, if you work from the
+CD image in the registered download (`AmigaOS-3.2-full.lha`), attach the
+`AmigaOS3.2CD.iso` it contains:
+
+```
+mkdir -p ~/thea1200-build/cd
+hdiutil attach -readonly -nobrowse -mountpoint ~/thea1200-build/cd AmigaOS3.2CD.iso
+```
+
+Use that mounted folder for the `AmigaOS3.2CD` drive, and put
+`ADF/Install3.2.adf` from it in DF0. Every ADF mentioned later is in the same
+`ADF` folder.
 
 ### 4.3 Install AmigaOS 3.2
 
@@ -129,7 +155,9 @@ enough.
 Double-clicking an ADF from a Mac folder fails with "Could not mount disk image
 file". Put the disks into Amiberry's floppy drives instead:
 
-    DF0 Update3.2.3     DF1 Classes3.2.3     DF2 Extras3.2.3     DF3 Locale3.2.3-UK
+```
+DF0 Update3.2.3     DF1 Classes3.2.3     DF2 Extras3.2.3     DF3 Locale3.2.3-UK
+```
 
 Start the update. It later asks for `DiskDoctor3.2.3` (swap it into a drive
 while the emulation is paused, then resume and retry; pick the 3.2.3 file,
@@ -144,7 +172,7 @@ advise, and save it.
 
 Make a copy of the install configuration for everyday work and change:
 
-- No floppies, no CD folder.
+- No floppies, and no CD drive.
 - 68020, no JIT, AGA, 4 MB chip RAM, Zorro III RAM and an RTG card (Zorro III
   card, 64 MB).
 - The extracted tree as a directory hard drive named `Stuff`.
@@ -158,7 +186,9 @@ Do not use a 68040 or the JIT on this disk yet; see "Open problems".
 A fresh 3.2.3 has no RTG library, no WHDLoad, no MUI, and no way to see
 `Stuff:`. Open a Shell and run:
 
-    Execute Share:Setup-System
+```
+Execute Share:Setup-System
+```
 
 It installs, in order:
 
@@ -176,7 +206,9 @@ It installs, in order:
 Then do one thing by hand: open `Workbench:Devs/Monitors`, select the
 `Picasso96` icon, choose Icons, Information, and add the tool type
 
-    BOARDTYPE=uaegfx
+```
+BOARDTYPE=uaegfx
+```
 
 Save and reboot. ScreenMode now offers `UAE:` modes. Choose one and save.
 
@@ -201,9 +233,15 @@ Two Workbench 3.2.3 quirks matter here.
 hammer. Replace every drawer icon with the Glow drawer, keep the `.info`
 files (Workbench hides folders without one), and give every `iGame.info` a
 proper tool icon. The shipped `iGame.info` files are plain PNG files, so
-Workbench asks "Execute a file" instead of starting iGame:
+Workbench asks "Execute a file" instead of starting iGame.
 
-    scripts/prepare-stuff.sh ~/thea1200-build/stuff /path/to/GlowIcons backup.tar
+The Glow icons come from the CD: unpack `ADF/GlowIcons3.2.adf` with
+`xdftool`, then run the script:
+
+```
+xdftool ~/thea1200-build/cd/ADF/GlowIcons3.2.adf unpack ~/thea1200-build/glow
+scripts/prepare-stuff.sh ~/thea1200-build/stuff ~/thea1200-build/glow/GlowIcons3.2 backup.tar
+```
 
 The script keeps a tar backup of the replaced drawer icons.
 
@@ -233,8 +271,10 @@ See the comments at the top of each script.
    stick appears as `USB:` inside the Amiga. Do not change them.
 5. Delete the hidden files macOS adds, then eject:
 
-        find /Volumes/AMIGA -name '._*' -delete
-        cd ~ && diskutil eject /Volumes/AMIGA
+   ```
+   find /Volumes/AMIGA -name '._*' -delete
+   cd ~ && diskutil eject /Volumes/AMIGA
+   ```
 
 Copying 180,000 small files through Finder is slow. The repository also
 contains `write-image.sh`, which writes a prepared exFAT image to the stick
