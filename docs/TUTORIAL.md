@@ -167,6 +167,8 @@ seconds before the Workbench appears. Wait for it.
    language (English (British) was used here). The installer then asks for the
    installation mode: keep **Novice User** (the default) and press Proceed
    With Install.
+   ![The Install3.2 disk window with Install, HDTools, Storage and Shell icons, and the AmigaOS3.2CD volume on the desktop](images/install-3.2-workbench.png)
+
 4. Say yes to the Glow icons when asked. That installs the nicer system icons.
 5. When the installer says it is complete and asks you to remove all floppy
    disks, press **F12** to pause the emulation and open Amiberry's menu, eject
@@ -210,6 +212,10 @@ Reload: it restarts the Amiga and interrupts the update. The installer asks
 for the Locale disk again later, so swap `Locale3.2.3-UK` back into DF3. At the
 end it asks you to remove all floppies: eject DF0 to DF3 and press **Proceed**
 (or Reboot, if it asks for one).
+
+The installer stops with this prompt:
+
+![The installer asking for the Amiga DiskDoctor disk version 3.2.3 in any floppy drive](images/update-diskdoctor-prompt.png)
 
 Do not interrupt the update. A half-applied update can leave a disk that boots
 to a plain Shell with "LoadModule failed". If that happens, start again from
@@ -262,6 +268,8 @@ directly, then press Return and click **Save**. The tool type is
 ```
 BOARDTYPE=uaegfx
 ```
+
+![The Information window of the Picasso96 monitor file, Icon tab, with the tool type BOARDTYPE=uaegfx typed into the list](images/picasso96-tool-type.png)
 
 Save and reboot. ScreenMode now offers `UAE:` modes. Choose one and save.
 
