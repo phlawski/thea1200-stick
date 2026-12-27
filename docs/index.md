@@ -29,3 +29,15 @@ download it as a ZIP from the repository page.
 Nothing here is Amiga software. No ROMs, disk images, games or demos are
 included. The scripts, profiles and documents are under the MIT licence; see
 the [repository](https://github.com/phlawski/thea1200-stick).
+
+## Credits
+
+This project was inspired by the TheA1200 configurator by Wolfgang Kierdorf
+([YouTube channel "RETRO is the new black"](https://www.youtube.com/@RetroWK)): the
+[configurator repository](https://github.com/RetroIsTheNewBlack/thea1200) and
+the [write-up on Amigatronics](https://en.amigatronics.com/2026/12/22/thea1200-configurator/).
+It showed how the box reads its configuration from the stick and how to set up
+RTG, and the Amiberry GUI hotkey line in the profiles comes from it. Many
+thanks for the work and for sharing it.
+
+The games and demos come from [CaffeineOS](https://4everamiga.net/index.html).

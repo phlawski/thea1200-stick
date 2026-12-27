@@ -54,12 +54,21 @@ reset is not enough.
 - The stick uses exFAT with 16 KB clusters. macOS adds hidden `._*` files
   when copying; delete them before ejecting.
 
-Based on the community configurator by Wolfgang Kierdorf
-(https://github.com/RetroIsTheNewBlack/thea1200).
-
 ## Licence
 
 The scripts, profiles and documents in this repository are released under the
 MIT licence (see `LICENSE`). That covers only the files here: AmigaOS, the
 Kickstart ROMs, WHDLoad, CaffeineOS and every game and demo belong to their
 owners.
+
+## Credits
+
+This project was inspired by the TheA1200 configurator by Wolfgang Kierdorf
+([YouTube channel "RETRO is the new black"](https://www.youtube.com/@RetroWK)): the
+[configurator repository](https://github.com/RetroIsTheNewBlack/thea1200) and
+the [write-up on Amigatronics](https://en.amigatronics.com/2026/12/22/thea1200-configurator/).
+It showed how the box reads its configuration from the stick and how to set up
+RTG, and the Amiberry GUI hotkey line in the profiles comes from it. Many
+thanks for the work and for sharing it.
+
+The games and demos come from [CaffeineOS](https://4everamiga.net/index.html).
