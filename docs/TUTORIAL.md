@@ -273,11 +273,6 @@ so `Execute` does not work on it. Choose to start it manually.
 One note from the install: the 3.2 installer keeps your previous startup
 scripts in `SYS:Old`. It is harmless.
 
-The "Roadshow demonstration version" popup some people see comes from the
-network stack in `LIBS:bsdsocket.library` being asked for by a program. It is
-stock 3.2 behaviour. Renaming that library (untested on this disk) should silence it if you never
-use networking.
-
 ## 6. Prepare the games and demos for the stick
 
 Two Workbench 3.2.3 quirks matter here.
