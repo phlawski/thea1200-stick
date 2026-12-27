@@ -16,6 +16,10 @@ is experiments, and expect rough edges.
 
 ## Where to start
 
+The guide uses the scripts, templates and profiles in the repository, so first
+clone it (`git clone https://github.com/phlawski/thea1200-stick.git`) or
+download it as a ZIP from the repository page.
+
 - [Build the stick]({{ site.baseurl }}{% link TUTORIAL.md %}): the step-by-step guide, from an
   empty USB stick, an AmigaOS 3.2 CD and a CaffeineOS image to the first boot.
 - [Profiles]({{ site.baseurl }}{% link profiles.md %}): the emulator profiles and how to switch

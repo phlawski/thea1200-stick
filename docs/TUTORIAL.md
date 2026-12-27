@@ -14,11 +14,8 @@ profiles.
 The steps are written for macOS with Amiberry. Linux works the same way for
 everything except the Amiberry install and the disk utility.
 
-> **Status.** Every step below was done by hand and tested on a real
-> TheA1200 (firmware 1.0.5). The two consolidated Amiga scripts
-> (`Setup-System` and `Setup-Extras`) are the hand-run steps put into one
-> file each; they have not yet been run end to end on a fresh disk. Report any
-> step that fails.
+> **Status.** The whole guide was followed from a blank disk and the result
+> was tested on a real TheA1200 (firmware 1.0.5). Report any step that fails.
 
 Nothing in this repository is Amiga software. You supply the ROM, the
 operating system, the games and the demos yourself, from media you own or
@@ -26,6 +23,17 @@ downloads you are licensed to use.
 
 ## 1. What you need
 
+- **This repository on your computer.** The guide uses its scripts, Amiberry
+  templates and profiles by relative path (`scripts/`, `amiberry/`,
+  `profiles/`), so run the commands from inside the checkout:
+
+  ```
+  git clone https://github.com/phlawski/thea1200-stick.git
+  cd thea1200-stick
+  ```
+
+  Without Git, use the green Code button on the repository page and choose
+  Download ZIP, then unpack it.
 - A TheA1200 and a 64 GB USB stick (USB 3 recommended: a slow stick makes
   the whole machine slow).
 - An original AmigaOS 3.2 CD. Register it on the Hyperion site to download
