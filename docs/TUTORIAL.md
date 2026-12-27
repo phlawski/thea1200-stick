@@ -45,11 +45,37 @@ downloads you are licensed to use.
 - A Mac with [Amiberry](https://github.com/BlitterStudio/amiberry), Python 3,
   `lha`, and [amitools](https://github.com/cnvogelg/amitools)
   (`pip install amitools`, which provides `rdbtool` and `xdftool`).
-- Downloads for the post-install step (Section 5): Picasso96 2.0, MUI 3.8
-  user package, the NList MUI classes, xadmaster, the iGame libraries,
-  HippoPlayer, SysInfo, ReqTools and Directory Opus 5 (optional). The Glow
-  icons are on the CD (see Section 6), so they need no download. WHDLoad and the Kickstart images for it come from the
-  vendor's THEA1200 WHDLoad package.
+- Downloads for the post-install step (Section 5), listed below.
+
+| Software | Where to get it |
+|---|---|
+| Picasso96 2.0 | [Aminet: Picasso96.lha](https://aminet.net/driver/video/Picasso96.lha) |
+| MUI 3.8 user package | [Aminet: mui38usr.lha](https://aminet.net/util/libs/mui38usr.lha) |
+| NList MUI classes 0.128 | [GitHub: amiga-mui/nlist, release 0.128](https://github.com/amiga-mui/nlist/releases/tag/0.128) (the asset `MCC_NList-0.128.lha`) |
+| xadmaster | [Aminet: xadmaster020.lha](https://aminet.net/util/arc/xadmaster020.lha) |
+| ReqTools | [Aminet: ReqToolsUsr.lha](https://aminet.net/util/libs/ReqToolsUsr.lha) |
+| HippoPlayer | [Aminet: hippoplayer.lha](https://aminet.net/mus/play/hippoplayer.lha) and [hippoplayerupdate.lha](https://aminet.net/mus/play/hippoplayerupdate.lha) |
+| SysInfo | [the SysInfo website](http://sysinfo.d0.se) |
+| Directory Opus 5 (optional) | [GitHub: BlitterStudio/dopus5, releases](https://github.com/BlitterStudio/dopus5/releases) (the AmigaOS 3 archive, `DOpus5_os3`) |
+| WHDLoad and the Kickstart images for it | the vendor's [THEA1200 WHDLoad page](https://retrogames.biz/support/thea1200/whdload/) |
+| iGame libraries (`render.library`, `guigfx.library`, three `.mcc` classes) | not downloaded: they come from the CaffeineOS image you already have, see below |
+
+The Glow icons are on the CD (see Section 6), so they need no download.
+
+The iGame libraries come from the system partition of CaffeineOS (`SDH0`).
+Export and extract it the same way as in Section 2:
+
+```
+rdbtool CaffeineOS_rdb.img export SDH0 sdh0.img
+python3 extract.py extract sdh0.img -d Libs System -o ~/thea1200-build/caffeine-system
+```
+
+and copy these files into the `igame` folder of `Share:` (Section 3):
+
+| From the CaffeineOS partition | Into `share/igame/` |
+|---|---|
+| `Libs/render.library`, `Libs/guigfx.library` | the same names |
+| `System/MUI/Libs/mui/Guigfx.mcc`, `TextEditor.mcc`, `Urltext.mcc` | `mui/` |
 
 Make one working folder and keep everything in it, for example
 `~/thea1200-build/`. In the rest of this guide:
