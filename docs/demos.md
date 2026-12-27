@@ -11,7 +11,7 @@ in `USB:Stuff/Demos/WhdLoad/AGA/`. They start from iGame or by double-clicking
 the demo's icon.
 
 Boot the system disk from the Carousel with the `UseCleanDemosRTG` profile for
-ECS demos and `UseCleanAGARTG` for AGA demos (see [Profiles]({% link profiles.md %})).
+ECS demos and `UseCleanAGARTG` for AGA demos (see [Profiles]({{ site.baseurl }}{% link profiles.md %})).
 
 {: .note }
 The scores are the author's subjective rating of how well a demo **runs** on the

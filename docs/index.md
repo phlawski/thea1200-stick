@@ -16,11 +16,11 @@ is experiments, and expect rough edges.
 
 ## Where to start
 
-- [Build the stick]({% link TUTORIAL.md %}): the step-by-step guide, from an
+- [Build the stick]({{ site.baseurl }}{% link TUTORIAL.md %}): the step-by-step guide, from an
   empty USB stick, an AmigaOS 3.2 CD and a CaffeineOS image to the first boot.
-- [Profiles]({% link profiles.md %}): the emulator profiles and how to switch
+- [Profiles]({{ site.baseurl }}{% link profiles.md %}): the emulator profiles and how to switch
   between them.
-- [Demos to watch]({% link demos.md %}): how well each demo runs on the box.
+- [Demos to watch]({{ site.baseurl }}{% link demos.md %}): how well each demo runs on the box.
 
 Nothing here is Amiga software. No ROMs, disk images, games or demos are
 included. The scripts, profiles and documents are under the MIT licence; see
