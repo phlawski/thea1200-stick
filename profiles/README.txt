@@ -24,6 +24,11 @@ UseCleanDemosRTG   68020, no JIT, ECS chipset, RTG kept for Workbench, frame
                    skipping and relaxed blitter timing. For ECS demos.
 UseCleanAGARTG     As above with the AGA chipset and heavier frame skipping.
                    For AGA demos and games.
+UseCleanAGA040NoJIT  As UseCleanAGARTG with a 68040 and FPU, no JIT. Needs the
+                   CPU libraries on the disk (see the tutorial). Early tests:
+                   heavy AGA demos run better than on the 68020.
+UseCleanAGA040JIT  As above with the JIT. Experimental: one demo crashed the
+                   system and another stopped animating. Not recommended.
 
 PROFILES FOR THE OLDER DISK (thea1200_wb322.vhd, Kickstart 47.96)
 -----------------------------------------------------------------
@@ -41,6 +46,6 @@ NOTES
   without it.
 - An ECS profile refuses AGA software ("needs AGA chipset"): use an AGA
   profile for AGA demos.
-- The CPU libraries from the AmigaOS 3.2 CD (68040.library and friends) made
-  a 68020 boot of the clean disk raise a Recoverable Alert, so they are not
-  installed. A 68040 profile for the clean disk is not available yet.
+- A 68040 profile needs the CPU libraries from the AmigaOS 3.2 CD, installed
+  with the CD's own installer (see the tutorial). Without them the ROM warns
+  that a CPU library is missing.

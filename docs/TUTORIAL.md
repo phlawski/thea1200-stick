@@ -292,7 +292,8 @@ has:
 - Display: 720 x 568, hires, full window, 4:3 aspect. Without this Amiberry
   opens a tiny window.
 
-Do not use a 68040 or the JIT on this disk yet; see "Open problems".
+The JIT is not recommended. A 68040 profile is possible once the CPU libraries
+are installed, but it is still experimental: see "Optional: a 68040" below.
 
 ## 5. Post-install setup
 
@@ -345,6 +346,29 @@ emulated CPU is not a real one, and the configuration has the JIT switched off.
 
 One note from the install: the 3.2 installer keeps your previous startup
 scripts in `SYS:Old`. It is harmless.
+
+### Optional: a 68040
+
+Without a CPU library, a 68040 profile makes the 3.2 ROM complain that "a 68040
+or 68060 processor was found, but a corresponding CPU library is missing". The
+library comes from the 3.2 CD, and it has to be installed with the CD's own
+installer. Copying the files by hand made even a 68020 boot raise an alert.
+
+1. Start Amiberry with a 68020 configuration that has the CD mounted (like
+   `Build-Install`, but with the 3.2.3 ROM and your finished system disk).
+2. Open `AmigaOS3.2CD`, then Install, then StartHere, then `Install3.2`, and
+   choose the language and Novice User as before.
+3. On the first screen choose **Install CPU Support Libraries**. It offers
+   MMULibs 46.21 for the `Workbench:` partition: answer Yes. Choose **Other**
+   as the CPU card maker, and follow the prompts.
+4. Eject the floppies when asked and proceed. The Amiga reboots into the same
+   Workbench, and a 68020 start still works.
+
+Then use the profiles `UseCleanAGA040NoJIT` or `UseCleanAGA040JIT` from
+`profiles/`. Early results on the box: without the JIT, heavy AGA demos ran
+better than on the 68020, although SysInfo's speed figures are much lower. With
+the JIT, one demo crashed the whole system and another stopped animating. So
+use the no-JIT one.
 
 ## 6. Prepare the games and demos for the stick
 
@@ -439,9 +463,7 @@ Directory Opus 5 installed.
 
 ## 10. Open problems
 
-- A 68040 profile for the clean disk. The CPU libraries from the CD's
-  `MMULibs.adf` (`68040.library` and the others) made even a 68020 boot raise
-  a Recoverable Alert, so they are left out. The installer's own "Install CPU
-  Support Libraries" choice may be the proper route; it has not been tried yet.
+- The 68040 profiles are only lightly tested (see "Optional: a 68040"). The
+  JIT variant crashed the box on one demo and froze animations in another.
 - A few demos still crash at the end or run slowly (for example Hardwired and
   Obvious Disaster). They are probably limits of the box's Amiberry.

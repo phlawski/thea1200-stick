@@ -13,8 +13,11 @@ What changed, newest first. Dates are in the form year-month-day.
 - Added: more AGA demo ratings (including a new subsection for demos that run
   without WHDLoad), and the firmware and Amiberry versions at the top of the
   demo list.
-- Planned: a 68040 profile for the clean disk. The installer's "Install CPU
-  Support Libraries" option has not been tried yet.
+- Added: experimental 68040 profiles for the clean disk, with and without the
+  JIT. The CPU libraries are installed with the 3.2 installer's "Install CPU
+  Support Libraries" option, which works. Early results: without the JIT the
+  heavy AGA demos run better, with the JIT one demo crashed. More tests are
+  planned, including frame skipping and blitter settings for the no-JIT one.
 
 ## 2026-12-27: first public version
 
