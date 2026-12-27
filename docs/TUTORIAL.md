@@ -39,9 +39,11 @@ downloads you are licensed to use.
 - An original AmigaOS 3.2 CD. Register it on the Hyperion site to download
   the 3.2.1, 3.2.2, 3.2.2.1 and 3.2.3 updates. The 3.2.3 package contains the
   newer Kickstart (47.115).
-- The CaffeineOS Storm disk image, downloaded from its project page. It is only
+- The CaffeineOS Storm disk image, downloaded from the
+  [4everamiga](https://4everamiga.net/index.html) site. It is only
   the source of the games and demos, and it needs about 64 GB of free disk
-  space as a file.
+  space as a file. It is a big and slow download, so start it first and do the
+  other preparation while it runs.
 - A Mac with [Amiberry](https://github.com/BlitterStudio/amiberry), Python 3,
   `lha`, and [amitools](https://github.com/cnvogelg/amitools)
   (`pip install amitools`, which provides `rdbtool` and `xdftool`).
