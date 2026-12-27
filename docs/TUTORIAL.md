@@ -386,6 +386,9 @@ before you use it.
 - Some old ECS demos crash or slow down on the box's Amiberry (5.8.10) but run
   well in a current Amiberry. Pandory1200's Amiberry Lite 5.9.6 was tested and
   was slower than the vendor's own with these profiles.
+- The steps in this tutorial were followed from a blank disk to a working stick
+  on 27 December 2026, and the resulting disk was tested on the box: an AGA
+  demo (Cuzco) and an ECS demo (9 Fingers) both run with the AGA profile.
 - The scores in `docs/Demos-to-watch.txt` are about how well a demo runs here,
   compared with the same demo in Amiberry on a Mac and on a real A600 with a
   PiStorm600. They say nothing about how good a demo is.
