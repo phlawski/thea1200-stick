@@ -372,10 +372,18 @@ before you use it.
 2. Start `thea1200_clean.vhd` **from the Carousel's file browser**. The box
    only reads `thea1200_clean.cfg` when the disk is started that way; a soft
    reset does not re-read it.
-3. Workbench 3.2.3 appears with `Stuff:` on the desktop. Start iGame from
-   `Stuff:Games/WHDload` or `Stuff:Demos/WhdLoad`.
+3. Workbench 3.2.3 appears with the stick on the desktop as `USB:`. `Stuff:`
+   is an assign to `USB:Stuff`, so it does not show as an icon, but iGame and
+   the file requesters find it. Start iGame from `Stuff:Games/WHDload` or
+   `Stuff:Demos/WhdLoad`.
 4. Switch profile from `USB:Profiles` (see `profiles/README.txt`), go back to
    the Carousel with the box button, and start the disk again.
+
+![A photograph of the TheA1200 running the clean Workbench 3.2.3 disk on a monitor: the About window, a WHDLoad drawer and iGame with its demo list](images/thea1200-running-clean-disk.jpg)
+
+The photograph shows the finished result on the box itself: Workbench 3.2.3
+with Kickstart 47.115, the WHDLoad drawer, iGame listing the demos, and
+Directory Opus 5 installed.
 
 ## 9. What was learnt
 
