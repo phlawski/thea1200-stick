@@ -54,6 +54,10 @@ reset is not enough.
 - The stick uses exFAT with 16 KB clusters. macOS adds hidden `._*` files
   when copying; delete them before ejecting.
 
+## Changelog
+
+What is new is listed in the [changelog](docs/changelog.md).
+
 ## Licence
 
 The scripts, profiles and documents in this repository are released under the

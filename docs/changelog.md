@@ -1,0 +1,55 @@
+---
+title: Changelog
+nav_order: 5
+---
+
+# Changelog
+
+What changed, newest first. Dates are in the form year-month-day.
+
+## Unreleased
+
+- Planned: a 68040 profile for the clean disk. The installer's "Install CPU
+  Support Libraries" option has not been tried yet.
+
+## 2026-12-27: first public version
+
+### Added
+
+- The step-by-step tutorial, with screenshots and a photograph of the finished
+  result on the box. The whole guide was followed from a blank disk and the
+  disk was tested on a real TheA1200: an AGA demo (Cuzco) and an ECS demo
+  (9 Fingers) both run.
+- Amiga scripts for the post-install setup (`Setup-System`, `Setup-Extras`).
+- Amiberry configuration templates (`Build-Install`, `Build-Update`,
+  `Build-Daily`) and a script that fills in your own folders. It never
+  overwrites an existing configuration.
+- A table of download links for the post-install software.
+- Credits for the configurator author and for CaffeineOS.
+- The website, built with Just the Docs, and the MIT licence.
+
+### Changed
+
+- The clean Workbench 3.2.3 disk is now the stick's default. The older
+  PiStorm-derived disk stays as an optional extra.
+- The update step uses the 3.2.3 Kickstart (47.115). With the older ROM the
+  installer asks for a Modules disk and a machine model, and a wrong answer
+  leaves the disk unbootable.
+
+### Fixed
+
+- Large "hammer" folder icons in the games tree are replaced with the Glow
+  drawer icon, and the iGame tool icons no longer ask for a file to execute.
+
+## 2026-12-26: profiles and scripts
+
+- Added profiles for the clean disk (AGA with RTG, and the demos RTG profile)
+  and moved the older profiles into `Old`.
+- Added the scripts for preparing the games tree and the first version of the
+  tutorial.
+
+## 2026-12-24: first notes
+
+- Added the README, the emulator profiles with their switch scripts, the list
+  of demos to watch with how well each runs, and the scripts and lists used
+  to prepare the stick.

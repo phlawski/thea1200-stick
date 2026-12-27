@@ -25,6 +25,7 @@ download it as a ZIP from the repository page.
 - [Profiles]({{ site.baseurl }}{% link profiles.md %}): the emulator profiles and how to switch
   between them.
 - [Demos to watch]({{ site.baseurl }}{% link demos.md %}): how well each demo runs on the box.
+- [Changelog]({{ site.baseurl }}{% link changelog.md %}): what is new.
 
 Nothing here is Amiga software. No ROMs, disk images, games or demos are
 included. The scripts, profiles and documents are under the MIT licence; see
