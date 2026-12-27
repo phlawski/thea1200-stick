@@ -298,6 +298,15 @@ appear under `Workbench:Programs`). For Directory Opus 5 open
 `Share:dopus5` and double-click **Install DOpus5**. It is an Installer script,
 so `Execute` does not work on it. Choose to start it manually.
 
+SysInfo is a quick check that the daily configuration did what it should. It
+should report Kickstart 47.115, an AGA chipset, a 68020 and 128 MB of fast
+memory. SysInfo's "Questionable! JIT?" comment on the CPU line is expected: the
+emulated CPU is not a real one, and the configuration has the JIT switched off.
+
+![SysInfo showing Kickstart 47.115, AGA Alice and Lisa chips and a 68020 with a 68882](images/sysinfo-main.png)
+
+![SysInfo's memory page showing 128 MB of 32-bit fast RAM starting at $40000000](images/sysinfo-memory.png)
+
 One note from the install: the 3.2 installer keeps your previous startup
 scripts in `SYS:Old`. It is harmless.
 
