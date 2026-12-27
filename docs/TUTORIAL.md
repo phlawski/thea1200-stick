@@ -160,6 +160,9 @@ seconds before the Workbench appears. Wait for it.
 2. Select it, choose Icons, Format Disk. Name it `Workbench`, leave the
    defaults (Put Trashcan, Fast File System and International Mode ticked;
    Directory Cache and Long File Names unticked) and press Quick Format.
+
+   ![The Format dialog for DH0 with the default options and the name Workbench](images/format-dh0.png)
+
 3. Open `AmigaOS3.2CD`, then Install, then StartHere. **Do not skip this**: it
    sets up the assigns that let the installer find its files on the CD. If you
    start `Install3.2` without it, the installer asks you to insert a Locale disk. Its window then tells you to
@@ -167,6 +170,11 @@ seconds before the Workbench appears. Wait for it.
    language (English (British) was used here). The installer then asks for the
    installation mode: keep **Novice User** (the default) and press Proceed
    With Install.
+
+   ![The installer's first screen offering Install Release 3.2, Update Languages, Install GlowIcons and Install CPU Support Libraries](images/install-choices.png)
+
+   Choose **Install Release 3.2**. The other choices are for later.
+
    ![The Install3.2 disk window with Install, HDTools, Storage and Shell icons, and the AmigaOS3.2CD volume on the desktop](images/install-3.2-workbench.png)
 
 4. Say yes to the Glow icons when asked. That installs the nicer system icons.
@@ -177,6 +185,8 @@ seconds before the Workbench appears. Wait for it.
    **Reload**, which restores the saved configuration and puts the floppy back.
    When the Amiga has restarted into the new Workbench, quit the emulation: the
    update needs a different configuration.
+
+   ![The installer reporting that the installation of Release 3.2 is complete and asking for the floppy disks to be removed](images/install-complete.png)
 
 ### 4.4 Update to 3.2.3
 
@@ -365,6 +375,7 @@ before you use it.
 
 - A 68040 profile for the clean disk. The CPU libraries from the CD's
   `MMULibs.adf` (`68040.library` and the others) made even a 68020 boot raise
-  a Recoverable Alert, so they are left out.
+  a Recoverable Alert, so they are left out. The installer's own "Install CPU
+  Support Libraries" choice may be the proper route; it has not been tried yet.
 - A few demos still crash at the end or run slowly (for example Hardwired and
   Obvious Disaster). They are probably limits of the box's Amiberry.
