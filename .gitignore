@@ -6,6 +6,7 @@
 !/profiles/
 !/cfg-variants/
 !/docs/
+!/amiberry/
 !/scripts/
 !/*.py
 !/*.sh
