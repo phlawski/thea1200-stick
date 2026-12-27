@@ -122,8 +122,8 @@ Amiberry's configuration folder (after you have mounted the CD, below):
 scripts/make-amiberry-configs.sh ~/thea1200-build ~/thea1200-build/stuff
 ```
 
-It creates `Clean323-Install` (used in 4.3), `Clean323-Update` (4.4) and
-`Clean323` (daily use, 4.5). Restart Amiberry so they appear in its list.
+It creates `Build-Install` (used in 4.3), `Build-Update` (4.4) and
+`Build-Daily` (daily use, 4.5). Restart Amiberry so they appear in its list.
 
 If you would rather build the install configuration yourself, it is:
 
@@ -198,7 +198,7 @@ never sees that disk. Only a drive that already had a disk when the emulation
 started can have its disk swapped later. Save the configuration, quit the
 emulation and start it again.
 
-Start the update with the `Clean323-Update` configuration, which uses
+Start the update with the `Build-Update` configuration, which uses
 `A1200.47.115.rom` from the update package (`ROMs/`), as Hyperion advises. With
 the older 47.96 ROM from the CD the installer asks for an extra "Modules" disk
 and for your machine model, and a wrong model leaves the disk unbootable. With
@@ -225,7 +225,7 @@ Check About: it should say Workbench 3.2.3.
 
 ### 4.5 Daily-use configuration
 
-Use the `Clean323` configuration. It differs from the install one in that it
+Use the `Build-Daily` configuration. It differs from the install one in that it
 has:
 
 - No floppies and no CD drive.

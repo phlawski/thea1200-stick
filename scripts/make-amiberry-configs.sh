@@ -7,7 +7,8 @@
 #   CONFIG_DIR  Amiberry's configuration folder
 #               (default: ~/Documents/Amiberry/Configurations)
 #
-# Creates Clean323-Install, Clean323-Update and Clean323 (daily use).
+# Creates Build-Install, Build-Update and Build-Daily. An existing file with the
+# same name is never overwritten: the script stops and says so.
 set -eu
 
 build=${1:?usage: make-amiberry-configs.sh BUILD_DIR STUFF_DIR [CONFIG_DIR]}
@@ -23,6 +24,10 @@ absolute() {
 # Fill in one template and write it as an Amiberry configuration.
 render() {
     local template=$1 name=$2
+    if [ -e "$dest/$name.uae" ]; then
+        echo "$dest/$name.uae already exists; move or delete it first" >&2
+        exit 1
+    fi
     sed -e "s#@BUILD@#$build#g" -e "s#@STUFF@#$stuff#g" "$here/amiberry/$template.uae.template" > "$dest/$name.uae"
     echo "wrote $dest/$name.uae"
 }
@@ -30,6 +35,6 @@ render() {
 build=$(absolute "$build")
 stuff=$(absolute "$stuff")
 mkdir -p "$dest"
-render Install Clean323-Install
-render Update Clean323-Update
-render Daily Clean323
+render Install Build-Install
+render Update Build-Update
+render Daily Build-Daily
