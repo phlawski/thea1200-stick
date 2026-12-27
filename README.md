@@ -65,6 +65,14 @@ MIT licence (see `LICENSE`). That covers only the files here: AmigaOS, the
 Kickstart ROMs, WHDLoad, CaffeineOS and every game and demo belong to their
 owners.
 
+## Questions
+
+**Can I get a ready-made image?** No. It would contain AmigaOS, the Kickstart
+ROM, WHDLoad and the games, which belong to their owners and cannot be sold or
+passed on. The tutorial and the scripts are here so that you can build the
+stick from your own copies. It takes a few hours, and most of that is waiting
+for downloads: start the CaffeineOS download first.
+
 ## Credits
 
 This project was inspired by the TheA1200 configurator by Wolfgang Kierdorf
