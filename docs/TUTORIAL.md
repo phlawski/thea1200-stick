@@ -107,15 +107,27 @@ Make a 2 GiB image with one bootable partition:
 rdbtool -f -t DOS3 system.img create size=2Gi + init + add free name=DH0 bootable=true
 ```
 
-### 4.2 The install configuration
+### 4.2 The Amiberry configurations
 
-In Amiberry create a configuration with:
+The repository ships three Amiberry configurations as templates in
+`amiberry/`, and a script that fills in your own folders and writes them into
+Amiberry's configuration folder (after you have mounted the CD, below):
+
+```
+scripts/make-amiberry-configs.sh ~/thea1200-build ~/thea1200-build/stuff
+```
+
+It creates `Clean323-Install` (used in 4.3), `Clean323-Update` (4.4) and
+`Clean323` (daily use, 4.5). Restart Amiberry so they appear in its list.
+
+If you would rather build the install configuration yourself, it is:
 
 - Model A1200, 68020, AGA, 2 MB chip RAM, 8 MB fast RAM.
-- Kickstart: `kicka1200.rom` from the CD (47.96) for the install; it is
-  replaced by 47.115 after the update.
+- Kickstart: `kicka1200.rom` from the CD (47.96).
 - `system.img` as a hard file, bootable.
-- Four floppy drives, because the update asks for several disks.
+- Four floppy drives, enabled explicitly (`floppy0type=0` to `floppy3type=0`;
+  `nr_floppies` alone leaves DF2 and DF3 disabled), because the update asks for
+  several disks. `Install3.2.adf` is in DF0.
 - The mounted CD (see below) as a **read-only directory** hard drive named
   `AmigaOS3.2CD`. The installer looks for that exact volume name. Amiberry's
   emulated CD drive gave only a black screen, so do not use it.
@@ -134,18 +146,30 @@ Use that mounted folder for the `AmigaOS3.2CD` drive, and put
 `ADF/Install3.2.adf` from it in DF0. Every ADF mentioned later is in the same
 `ADF` folder.
 
+Amiberry may start full screen and show only a black screen for several
+seconds before the Workbench appears. Wait for it.
+
 ### 4.3 Install AmigaOS 3.2
 
 1. Boot. The blank disk shows as `DH0:Uninitialized`.
-2. Select it, choose Icons, Format Disk. Name it `Workbench` and use a quick
-   format.
-3. Open `AmigaOS3.2CD`, then Install, then StartHere. Follow its window:
+2. Select it, choose Icons, Format Disk. Name it `Workbench`, leave the
+   defaults (Put Trashcan, Fast File System and International Mode ticked;
+   Directory Cache and Long File Names unticked) and press Quick Format.
+3. Open `AmigaOS3.2CD`, then Install, then StartHere. **Do not skip this**: it
+   sets up the assigns that let the installer find its files on the CD. If you
+   start `Install3.2` without it, the installer asks you to insert a Locale disk. Its window then tells you to
    double-click `Install3.2` on the Workbench, then Install, then the
-   language (English (British) was used here).
+   language (English (British) was used here). The installer then asks for the
+   installation mode: keep **Novice User** (the default) and press Proceed
+   With Install.
 4. Say yes to the Glow icons when asked. That installs the nicer system icons.
-5. When it asks for a reboot, first eject DF0 (Floppy drives tab), then press
-   **Reboot** in Amiberry. **Reload** would restore the saved configuration
-   and put the floppy back.
+5. When the installer says it is complete and asks you to remove all floppy
+   disks, press **F12** to pause the emulation and open Amiberry's menu, eject
+   DF0 in the Floppy drives tab, and resume. Then press **Proceed** in the
+   installer: it reboots the emulated Amiga by itself. Do not use Amiberry's
+   **Reload**, which restores the saved configuration and puts the floppy back.
+   When the Amiga has restarted into the new Workbench, quit the emulation: the
+   update needs a different configuration.
 
 ### 4.4 Update to 3.2.3
 
@@ -153,28 +177,50 @@ The 3.2.3 package is cumulative for 3.2, 3.2.1 and 3.2.2, so one update is
 enough.
 
 Double-clicking an ADF from a Mac folder fails with "Could not mount disk image
-file". Put the disks into Amiberry's floppy drives instead:
+file". Put the disks into Amiberry's floppy drives instead, and do it **in the
+configuration, before the emulation starts**:
 
 ```
 DF0 Update3.2.3     DF1 Classes3.2.3     DF2 Extras3.2.3     DF3 Locale3.2.3-UK
 ```
 
-Start the update. It later asks for `DiskDoctor3.2.3` (swap it into a drive
-while the emulation is paused, then resume and retry; pick the 3.2.3 file,
-not the 3.2.2 one) and for the Locale disk again. At the end it asks you to
-remove all floppies: eject DF0 to DF3 and press **Reboot**.
+Amiberry shows a red note ("Changes to connected floppy drives require
+resetting the emulated Amiga before AmigaOS can detect them") if you load a
+disk into an empty drive while the emulation is running, and the Amiga then
+never sees that disk. Only a drive that already had a disk when the emulation
+started can have its disk swapped later. Save the configuration, quit the
+emulation and start it again.
 
-Check About: it should say Workbench 3.2.3. Then switch the configuration to
-`A1200.47.115.rom` from the update package (`ROMs/`), as the update notes
-advise, and save it.
+Start the update with the `Clean323-Update` configuration, which uses
+`A1200.47.115.rom` from the update package (`ROMs/`), as Hyperion advises. With
+the older 47.96 ROM from the CD the installer asks for an extra "Modules" disk
+and for your machine model, and a wrong model leaves the disk unbootable. With
+the 3.2.3 ROM it never asks.
+
+Once Workbench is up, open the `Update3.2.3` disk and start its installer. It
+later asks for `DiskDoctor3.2.3`: swap it into DF3 (press
+F12, use DF3's eject button, choose the new file with its `...` button, resume,
+then press Proceed). Pick the 3.2.3 file, not the 3.2.2 one. Never press
+Reload: it restarts the Amiga and interrupts the update. The installer asks
+for the Locale disk again later, so swap `Locale3.2.3-UK` back into DF3. At the
+end it asks you to remove all floppies: eject DF0 to DF3 and press **Proceed**
+(or Reboot, if it asks for one).
+
+Do not interrupt the update. A half-applied update can leave a disk that boots
+to a plain Shell with "LoadModule failed". If that happens, start again from
+Section 4.1 with a blank disk.
+
+Check About: it should say Workbench 3.2.3.
 
 ### 4.5 Daily-use configuration
 
-Make a copy of the install configuration for everyday work and change:
+Use the `Clean323` configuration. It differs from the install one in that it
+has:
 
-- No floppies, and no CD drive.
-- 68020, no JIT, AGA, 4 MB chip RAM, Zorro III RAM and an RTG card (Zorro III
-  card, 64 MB).
+- No floppies and no CD drive.
+- The 3.2.3 ROM (`A1200.47.115.rom`).
+- 68020, no JIT, AGA, 4 MB chip RAM, 128 MB Zorro III RAM and an RTG card
+  (Zorro III card, 64 MB).
 - The extracted tree as a directory hard drive named `Stuff`.
 - Display: 720 x 568, hires, full window, 4:3 aspect. Without this Amiberry
   opens a tiny window.
@@ -204,7 +250,9 @@ It installs, in order:
 5. A `Programs` drawer with its icon.
 
 Then do one thing by hand: open `Workbench:Devs/Monitors`, select the
-`Picasso96` icon, choose Icons, Information, and add the tool type
+`Picasso96` icon and choose Icons, Information. Open the **Icon** tab. The Tool
+types list has no "New" button: click inside the empty list and type the line
+directly, then press Return and click **Save**. The tool type is
 
 ```
 BOARDTYPE=uaegfx

@@ -24,6 +24,8 @@ demos are included, and `.gitignore` keeps them out.
 - `docs/TUTORIAL.md` the step-by-step build guide.
 - `scripts/amiga/` the `Setup-System` and `Setup-Extras` scripts run inside
   the emulated Amiga, and `scripts/prepare-stuff.sh` for the games tree.
+- `amiberry/` Amiberry configuration templates for building the system disk,
+  and `scripts/make-amiberry-configs.sh` to write them with your own paths.
 - `profiles/` the emulator profiles, the `Use...` switch scripts and a
   README that is also copied to the stick.
 - `cfg-variants/` the configurations tried while tuning performance.
