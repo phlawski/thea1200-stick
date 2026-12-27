@@ -214,14 +214,22 @@ the older 47.96 ROM from the CD the installer asks for an extra "Modules" disk
 and for your machine model, and a wrong model leaves the disk unbootable. With
 the 3.2.3 ROM it never asks.
 
-Once Workbench is up, open the `Update3.2.3` disk and start its installer. It
-later asks for `DiskDoctor3.2.3`: swap it into DF3 (press
+Once Workbench is up, open the `Update3.2.3` disk and start its installer.
+
+![The update installer's first screen: it updates 3.2(.1-2) installations to Release 3.2.3](images/update-start.png)
+
+It later asks for `DiskDoctor3.2.3`: swap it into DF3 (press
 F12, use DF3's eject button, choose the new file with its `...` button, resume,
 then press Proceed). Pick the 3.2.3 file, not the 3.2.2 one. Never press
 Reload: it restarts the Amiga and interrupts the update. The installer asks
-for the Locale disk again later, so swap `Locale3.2.3-UK` back into DF3. At the
-end it asks you to remove all floppies: eject DF0 to DF3 and press **Proceed**
-(or Reboot, if it asks for one).
+for the Locale disk again later, so swap `Locale3.2.3-UK` back into DF3.
+
+![The installer asking for the Amiga Locale 3.2.3-UK disk in any floppy drive](images/update-locale-prompt.png)
+
+At the end it asks you to remove all floppies: eject DF0 to DF3 and press
+**Proceed** (or Reboot, if it asks for one).
+
+![The installer reporting that Update 3.2.3 is complete and that the Amiga must be rebooted](images/update-complete.png)
 
 The installer stops with this prompt:
 
@@ -231,7 +239,9 @@ Do not interrupt the update. A half-applied update can leave a disk that boots
 to a plain Shell with "LoadModule failed". If that happens, start again from
 Section 4.1 with a blank disk.
 
-Check About: it should say Workbench 3.2.3.
+Check About: it should say Release 3.2.3, Kickstart 47.115 and Workbench 47.5.
+
+![The About window showing Release 3.2.3, Kickstart version 47.115 and Workbench version 47.5](images/about-3.2.3.png)
 
 ### 4.5 Daily-use configuration
 
