@@ -358,9 +358,18 @@ installer. Copying the files by hand made even a 68020 boot raise an alert.
    `Build-Install`, but with the 3.2.3 ROM and your finished system disk).
 2. Open `AmigaOS3.2CD`, then Install, then StartHere, then `Install3.2`, and
    choose the language and Novice User as before.
-3. On the first screen choose **Install CPU Support Libraries**. It offers
-   MMULibs 46.21 for the `Workbench:` partition: answer Yes. Choose **Other**
-   as the CPU card maker, and follow the prompts.
+3. On the first screen choose **Install CPU Support Libraries**.
+
+   ![The installer's first screen with Install CPU Support Libraries selected](images/cpu-libs-choice.png)
+
+   It offers MMULibs 46.21 for the `Workbench:` partition: answer Yes.
+
+   ![The installer announcing MMULibs 46.21 for the Workbench: partition and asking whether this is correct](images/cpu-libs-mmulibs.png)
+
+   Choose **Other** as the CPU card maker, and follow the prompts.
+
+   ![The installer asking for the manufacturer of the CPU card, with Other selected](images/cpu-libs-card-maker.png)
+
 4. Eject the floppies when asked and proceed. The Amiga reboots into the same
    Workbench, and a 68020 start still works.
 
