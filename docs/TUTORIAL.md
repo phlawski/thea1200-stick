@@ -1,3 +1,8 @@
+---
+title: Build the stick
+nav_order: 2
+---
+
 # Building the stick from scratch
 
 This walks through building the stick from nothing: an empty 64 GB USB stick,

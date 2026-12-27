@@ -1,0 +1,20 @@
+title: TheA1200 stick
+description: Build a USB stick for the TheA1200 with a clean Workbench 3.2.3, WHDLoad games and demos, and switchable emulator profiles.
+url: https://phlawski.github.io
+baseurl: /thea1200-stick
+
+remote_theme: just-the-docs/just-the-docs
+plugins:
+  - jekyll-remote-theme
+
+search_enabled: true
+heading_anchors: true
+
+aux_links:
+  "View on GitHub":
+    - "https://github.com/phlawski/thea1200-stick"
+aux_links_new_tab: true
+
+# Keep the plain-text originals out of the site.
+exclude:
+  - Demos-to-watch.txt
