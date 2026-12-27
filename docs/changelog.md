@@ -10,6 +10,9 @@ What changed, newest first. Dates are in the form year-month-day.
 ## Unreleased
 
 - Added: a short question and answer on why no ready-made image is offered.
+- Added: more AGA demo ratings (including a new subsection for demos that run
+  without WHDLoad), and the firmware and Amiberry versions at the top of the
+  demo list.
 - Planned: a 68040 profile for the clean disk. The installer's "Install CPU
   Support Libraries" option has not been tried yet.
 
