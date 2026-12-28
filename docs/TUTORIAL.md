@@ -497,3 +497,6 @@ Directory Opus 5 installed.
   JIT variant crashed the box on one demo and froze animations in another.
 - A few demos still crash at the end or run slowly (for example Hardwired and
   Obvious Disaster). They are probably limits of the box's Amiberry.
+- Some games from CaffeineOS that are not WHDLoad packages (plain game
+  folders) do not start, mostly because libraries they need are missing on the
+  clean disk. They are not fixed yet.

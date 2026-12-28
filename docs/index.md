@@ -31,6 +31,20 @@ Nothing here is Amiga software. No ROMs, disk images, games or demos are
 included. The scripts, profiles and documents are under the MIT licence; see
 the [repository](https://github.com/phlawski/thea1200-stick).
 
+## What is next
+
+The demo ratings stay as they are for now. Plans, with no dates:
+
+- Games: try the games from the collection and the RTG games, such as Duke
+  Nukem 3D, on the 68040 profiles, and write down what works.
+- A 68060 profile, with and without the JIT, mainly for games.
+- Fix the plain (non-WHDLoad) CaffeineOS game folders that do not start
+  because of missing libraries.
+- Find out whether the box's trimming of the system disk can be stopped (see
+  "Open problems" in the tutorial).
+- Look at the newer CaffeineOS image, to see whether it changes the tutorial
+  and whether it fixes the game folders above.
+
 ## Questions
 
 **Can I get a ready-made image?** No. It would contain AmigaOS, the Kickstart
