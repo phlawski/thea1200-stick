@@ -22,6 +22,11 @@ What changed, newest first. Dates are in the form year-month-day.
 - Changed: the README is shorter and points to the documentation site. The
   Origin rating is now 6/10, and The Engine has a note that it runs a lot
   better on the experimental 68040 JIT profile.
+- Known issue: the box can trim the system disk (`thea1200_clean.vhd`) after a
+  session and leave the stick's exFAT cluster chain too long, so macOS says
+  the stick was not ejected properly. `diskutil repairVolume` fixes it without
+  changing any file. The tutorial now says how to check the stick, and a
+  workaround is being tested.
 - Added: a short question and answer on why no ready-made image is offered.
 - Added: more AGA demo ratings (including a new subsection for demos that run
   without WHDLoad), and the firmware and Amiberry versions at the top of the

@@ -453,6 +453,11 @@ before you use it.
    `Stuff:Demos/WhdLoad`.
 4. Switch profile from `USB:Profiles` (see `profiles/README.txt`), go back to
    the Carousel with the box button, and start the disk again.
+5. Shut the box down from the Carousel (Settings, Shutdown device), then check
+   the stick on the Mac before copying anything to it:
+   `diskutil verifyVolume /Volumes/AMIGA`. If it reports "too many clusters
+   for its size", run `diskutil repairVolume /Volumes/AMIGA`. See "Open
+   problems" for why.
 
 ![A photograph of the TheA1200 running the clean Workbench 3.2.3 disk on a monitor: the About window, a WHDLoad drawer and iGame with its demo list](images/thea1200-running-clean-disk.jpg)
 
@@ -478,6 +483,16 @@ Directory Opus 5 installed.
 
 ## 10. Open problems
 
+- **The box trims the system disk and can damage the stick's file system.**
+  Seen on firmware 1.0.5: after a session the box cut `thea1200_clean.vhd`
+  from 2 GiB to about 1.09 GB. It removes empty space from the end of the
+  file, so the Amiga disk itself is not harmed, but it leaves the exFAT
+  cluster chain longer than the file. macOS then reports "too many clusters
+  for its size" and says the stick was not ejected properly. A repair with
+  `diskutil repairVolume` fixes it and changes no file content. The manual
+  does not mention this behaviour. As a workaround, the author is trying to
+  pad the file back to 2 GiB with a non-zero marker in its last sector, so
+  there is nothing to trim. That is not confirmed yet.
 - The 68040 profiles are only lightly tested (see "Optional: a 68040"). The
   JIT variant crashed the box on one demo and froze animations in another.
 - A few demos still crash at the end or run slowly (for example Hardwired and
