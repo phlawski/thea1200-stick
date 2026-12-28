@@ -16,6 +16,8 @@ that profile over `thea1200_clean.cfg`. As with every profile change, go back
 to the Carousel with the button on the box and start the disk again for the
 change to take effect.
 
+![The Workbench desktop with the Profile icon in the top row and the profile requester open, showing four profiles with an arrow on number 2 and buttons 1 to 4 and Cancel](images/profile-menu.png)
+
 Double-click the `Profile` icon in `USB:Profiles` to use it. The icon is a small
 mixer panel with five sliders and is part of the repository. From a Shell:
 
