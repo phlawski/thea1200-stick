@@ -50,19 +50,14 @@ If "$show" EQ "1"
     If WARN
       Set cur "1"
     Else
-      Set cur "5"
+      Set cur "4"
     EndIf
   Else
     Search >NIL: $t "amiberry.force_jit=true" QUIET
     If NOT WARN
-      Set cur "4"
+      Set cur "3"
     Else
-      Search >NIL: $t "gfx_framerate=3" QUIET
-      If NOT WARN
-        Set cur "3"
-      Else
-        Set cur "2"
-      EndIf
+      Set cur "2"
     EndIf
   EndIf
 
@@ -70,7 +65,6 @@ If "$show" EQ "1"
   Set m2 "  "
   Set m3 "  "
   Set m4 "  "
-  Set m5 "  "
   If "$cur" EQ "1"
     Set m1 "=>"
   EndIf
@@ -83,23 +77,19 @@ If "$show" EQ "1"
   If "$cur" EQ "4"
     Set m4 "=>"
   EndIf
-  If "$cur" EQ "5"
-    Set m5 "=>"
-  EndIf
 
   If "$n" EQ "list"
     Echo "TheA1200 profiles for the clean disk (=> marks the active one)"
     Echo ""
     Echo "$m1 1  68020, AGA, RTG. The safe default."
     Echo "$m2 2  68040, no JIT, AGA, RTG. Best so far for heavy AGA demos."
-    Echo "$m3 3  68040, no JIT, lighter frame skipping. A test."
-    Echo "$m4 4  68040 with the JIT. Experimental, can crash."
-    Echo "$m5 5  68020, ECS chipset, for ECS demos."
+    Echo "$m3 3  68040 with the JIT. Experimental, can crash."
+    Echo "$m4 4  68020, ECS chipset, for ECS demos."
     Skip END
   EndIf
 
-  ; The buttons give 1 to 5, and Cancel (the last one) gives 0.
-  RequestChoice >T:pchoice "TheA1200 profiles" "Choose a profile (=> is the active one):*N*N$m1 1  68020, AGA, RTG. The safe default.*N$m2 2  68040, no JIT, AGA, RTG. Best for heavy AGA demos.*N$m3 3  68040, no JIT, lighter frame skipping. A test.*N$m4 4  68040 with the JIT. Experimental, can crash.*N$m5 5  68020, ECS chipset, for ECS demos." "1" "2" "3" "4" "5" "Cancel"
+  ; The buttons give 1 to 4, and Cancel (the last one) gives 0.
+  RequestChoice >T:pchoice "TheA1200 profiles" "Choose a profile (=> is the active one):*N*N$m1 1  68020, AGA, RTG. The safe default.*N$m2 2  68040, no JIT, AGA, RTG. Best for heavy AGA demos.*N$m3 3  68040 with the JIT. Experimental, can crash.*N$m4 4  68020, ECS chipset, for ECS demos." "1" "2" "3" "4" "Cancel"
   Set n ""
   Search >NIL: T:pchoice "1" QUIET
   If NOT WARN
@@ -117,10 +107,6 @@ If "$show" EQ "1"
   If NOT WARN
     Set n "4"
   EndIf
-  Search >NIL: T:pchoice "5" QUIET
-  If NOT WARN
-    Set n "5"
-  EndIf
   Delete >NIL: T:pchoice QUIET
   If "$n" EQ ""
     Skip END
@@ -135,12 +121,9 @@ If "$n" EQ "2"
   Set f "clean_aga040nojit.cfg"
 EndIf
 If "$n" EQ "3"
-  Set f "clean_aga040nojit_fr3.cfg"
-EndIf
-If "$n" EQ "4"
   Set f "clean_aga040jit.cfg"
 EndIf
-If "$n" EQ "5"
+If "$n" EQ "4"
   Set f "clean_demosrtg.cfg"
 EndIf
 

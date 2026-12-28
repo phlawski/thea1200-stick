@@ -9,11 +9,11 @@ What changed, newest first. Dates are in the form year-month-day.
 
 ## Unreleased
 
-- Changed: `scripts/write-image.sh` takes the image and the disk as
-  arguments instead of a fixed image path.
 - Changed: the helper scripts that sat in the top folder now live in
   `scripts/`, with the sample unit lists in `scripts/examples/`. The tuning
   configurations moved to `profiles/Old/variants/`.
+- Changed: `scripts/write-image.sh` takes the image and the disk as
+  arguments instead of a fixed image path.
 - Added: a `Profile` script that lists the profiles of the clean disk in a
   requester, marks the active one and switches with one click. A new page,
   "Fine-tuning Workbench", describes it and how to put it on the desktop.
@@ -26,6 +26,11 @@ What changed, newest first. Dates are in the form year-month-day.
   Support Libraries" option, which works. Early results: without the JIT the
   heavy AGA demos run better, with the JIT one demo crashed. More tests are
   planned, including frame skipping and blitter settings for the no-JIT one.
+- Changed: the 68040 no-JIT profile uses lighter frame skipping (3 instead of
+  4). The demos look a little smoother and the remaining slowdowns stay the
+  same. Two other tests did not help: a faster blitter produced glitches and a
+  missing picture in demos, and the original CPU speed (`cpu_speed=real`) was
+  far too slow (793 Dhrystones).
 
 ## 2026-12-27: first public version
 

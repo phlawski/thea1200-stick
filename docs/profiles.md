@@ -37,7 +37,7 @@ on the desktop. The older `Use...` scripts do the same one profile at a time:
 |---|---|
 | `UseCleanDemosRTG` | 68020, no JIT, ECS chipset, RTG kept for Workbench, frame skipping and relaxed blitter timing. For ECS demos. |
 | `UseCleanAGARTG` | As above with the AGA chipset and heavier frame skipping. For AGA demos and games. |
-| `UseCleanAGA040NoJIT` | As `UseCleanAGARTG` with a 68040 and FPU, no JIT. Needs the CPU libraries on the disk (see the tutorial). In early tests heavy AGA demos ran better than on the 68020. |
+| `UseCleanAGA040NoJIT` | As `UseCleanAGARTG` with a 68040 and FPU, no JIT, and lighter frame skipping (3 instead of 4: a little smoother, nothing else changes). Needs the CPU libraries on the disk (see the tutorial). In early tests heavy AGA demos ran better than on the 68020. |
 | `UseCleanAGA040JIT` | As above with the JIT. Experimental: one demo crashed the system and another stopped animating. Not recommended. |
 
 ## Profiles for the older disk
