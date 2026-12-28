@@ -7,7 +7,7 @@ nav_order: 5
 
 What changed, newest first. Dates are in the form year-month-day.
 
-## Unreleased
+## 2026-12-28: profile menu and 68040 profile
 
 - Changed: the helper scripts that sat in the top folder now live in
   `scripts/`, with the sample unit lists in `scripts/examples/`. The tuning
@@ -17,6 +17,11 @@ What changed, newest first. Dates are in the form year-month-day.
 - Added: a `Profile` script that lists the profiles of the clean disk in a
   requester, marks the active one and switches with one click. A new page,
   "Fine-tuning Workbench", describes it and how to put it on the desktop.
+- Added: an icon for the `Profile` menu, a small mixer panel, which is part of
+  the repository.
+- Changed: the README is shorter and points to the documentation site. The
+  Origin rating is now 6/10, and The Engine has a note that it runs a lot
+  better on the experimental 68040 JIT profile.
 - Added: a short question and answer on why no ready-made image is offered.
 - Added: more AGA demo ratings (including a new subsection for demos that run
   without WHDLoad), and the firmware and Amiberry versions at the top of the
