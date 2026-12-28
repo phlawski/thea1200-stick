@@ -30,8 +30,8 @@ UseCleanDemosRTG   68020, no JIT, ECS chipset, RTG kept for Workbench, frame
 UseCleanAGARTG     As above with the AGA chipset and heavier frame skipping.
                    For AGA demos and games.
 UseCleanAGA040NoJIT  As UseCleanAGARTG with a 68040 and FPU, no JIT. Needs the
-                   CPU libraries on the disk (see the tutorial). Early tests:
-                   heavy AGA demos run better than on the 68020. Uses lighter
+                   CPU libraries on the disk (see the tutorial). Heavy AGA
+                   demos run better than on the 68020. Uses lighter
                    frame skipping (3 instead of 4): a little smoother.
 UseCleanAGA040JIT  As above with the JIT. Experimental: one demo crashed the
                    system and another stopped animating. Not recommended.

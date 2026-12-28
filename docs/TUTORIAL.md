@@ -374,10 +374,10 @@ installer. Copying the files by hand made even a 68020 boot raise an alert.
    Workbench, and a 68020 start still works.
 
 Then use the profiles `UseCleanAGA040NoJIT` or `UseCleanAGA040JIT` from
-`profiles/`. Early results on the box: without the JIT, heavy AGA demos ran
-better than on the 68020, although SysInfo's speed figures are much lower. With
-the JIT, one demo crashed the whole system and another stopped animating. So
-use the no-JIT one.
+`profiles/`. On the box, without the JIT, heavy AGA demos run better than on
+the 68020, although SysInfo's speed figures are much lower. With the JIT, one
+demo crashed the whole system and another stopped animating, although The
+Engine ran a lot better. So use the no-JIT one.
 
 ## 6. Prepare the games and demos for the stick
 
@@ -493,8 +493,10 @@ Directory Opus 5 installed.
   does not mention this behaviour. As a workaround, the author is trying to
   pad the file back to 2 GiB with a non-zero marker in its last sector, so
   there is nothing to trim. That is not confirmed yet.
-- The 68040 profiles are only lightly tested (see "Optional: a 68040"). The
-  JIT variant crashed the box on one demo and froze animations in another.
+- The 68040 profile without the JIT has been tested on many demos and is the
+  best choice for heavy AGA demos. The JIT variant stays experimental: it
+  crashed the box on one demo and froze animations in another, although The
+  Engine ran a lot better with it.
 - A few demos still crash at the end or run slowly (for example Hardwired and
   Obvious Disaster). They are probably limits of the box's Amiberry.
 - Some games from CaffeineOS that are not WHDLoad packages (plain game

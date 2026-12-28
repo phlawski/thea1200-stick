@@ -63,12 +63,12 @@ Cuzco) behaved the same.
 
 ## AGA demos
 
-Use the AGA profile: 68020 with RTG and the large RAM, frame skipping, no JIT.
-On the older disk a 68040 profile ran these much worse. On the clean disk, with
-the CPU libraries installed, early tests of a 68040 without the JIT look better
-for the heavy demos (Explorer, The Engine) and the same for the others. The
-ratings below were made with the 68020 profile. The JIT crashed one demo and
-froze animations in another.
+Use an AGA profile: RTG and the large RAM, frame skipping, no JIT. The ratings
+below were made with the 68020 profile. On the clean disk, with the CPU
+libraries installed, the 68040 without the JIT looks better for the heavy demos
+(Explorer, The Engine) and the same for the others. On the older disk a 68040
+profile ran these much worse. The JIT crashed one demo and froze animations in
+another, although The Engine ran a lot better with it.
 
 | Demo | Group | Year | Runs | Notes |
 |---|---|---|---|---|
