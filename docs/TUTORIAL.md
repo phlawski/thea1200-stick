@@ -493,6 +493,12 @@ Directory Opus 5 installed.
   does not mention this behaviour. As a workaround, the author is trying to
   pad the file back to 2 GiB with a non-zero marker in its last sector, so
   there is nothing to trim. That is not confirmed yet.
+  The same disk also showed errors inside the Amiga: copying a small program
+  (about 20 files) to the Workbench disk failed with "Workbench has a write
+  error on disk block 2135296", later with a read error on the next block, and
+  left a folder that could not be deleted. That block is just before the end
+  of the trimmed file, so the two problems may be connected, but this is not
+  confirmed either.
 - The 68040 profile without the JIT has been tested on many demos and is the
   best choice for heavy AGA demos. The JIT variant stays experimental: it
   crashed the box on one demo and froze animations in another, although The
