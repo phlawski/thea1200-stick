@@ -12,6 +12,11 @@ Each Use... script copies one profile over that file.
 
 HOW TO SWITCH PROFILE
 ---------------------
+For the clean disk the quickest way is the Profile menu: double-click the
+Profile icon in USB:Profiles, choose a number, then carry on with step 3.
+In a Shell, "Execute USB:Profiles/Profile list" prints the profiles and marks
+the active one. The Use... scripts below do the same one profile at a time:
+
 1. In Workbench, open USB:Profiles and double-click one of the Use... icons.
 2. A requester confirms which profile is now active.
 3. Go back to the Carousel (use the button on the box) and start the disk

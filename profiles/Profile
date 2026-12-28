@@ -1,0 +1,166 @@
+.KEY num,dir,target
+.BRA {
+.KET }
+; Profile: list the TheA1200 profiles of the clean disk and switch between them.
+;
+;   Double-click the icon               shows a menu with the active profile marked
+;   Execute USB:Profiles/Profile        the same menu, from a Shell
+;   Execute USB:Profiles/Profile list   prints the list as text
+;   Execute USB:Profiles/Profile 2      makes profile 2 the active one
+;
+; The optional DIR and TARGET keywords are for testing away from the box:
+;   Execute Profile 2 DIR Share:profiles TARGET RAM:test.cfg
+;
+; The active profile is recognised from lines inside the file, so a profile
+; that is added needs a test in the list and a line in the switch section.
+
+FailAt 21
+
+Set d "USB:Profiles"
+Set t "USB:thea1200_clean.cfg"
+If NOT "{dir}" EQ ""
+  Set d "{dir}"
+EndIf
+If NOT "{target}" EQ ""
+  Set t "{target}"
+EndIf
+
+; Without a number the script is shown as a menu (gui = 1).
+Set n "{num}"
+Set gui "0"
+If "$n" EQ ""
+  Set gui "1"
+EndIf
+
+Set show "0"
+If "$n" EQ ""
+  Set show "1"
+EndIf
+If "$n" EQ "list"
+  Set show "1"
+EndIf
+
+If "$show" EQ "1"
+  ; Work out which profile is active from the lines in the file. Search sets
+  ; the warning flag when it finds nothing.
+  Set cur "0"
+  Search >NIL: $t "cpu_model=68040" QUIET
+  If WARN
+    Search >NIL: $t "chipset=ecs" QUIET
+    If WARN
+      Set cur "1"
+    Else
+      Set cur "5"
+    EndIf
+  Else
+    Search >NIL: $t "amiberry.force_jit=true" QUIET
+    If NOT WARN
+      Set cur "4"
+    Else
+      Search >NIL: $t "gfx_framerate=3" QUIET
+      If NOT WARN
+        Set cur "3"
+      Else
+        Set cur "2"
+      EndIf
+    EndIf
+  EndIf
+
+  Set m1 "  "
+  Set m2 "  "
+  Set m3 "  "
+  Set m4 "  "
+  Set m5 "  "
+  If "$cur" EQ "1"
+    Set m1 "=>"
+  EndIf
+  If "$cur" EQ "2"
+    Set m2 "=>"
+  EndIf
+  If "$cur" EQ "3"
+    Set m3 "=>"
+  EndIf
+  If "$cur" EQ "4"
+    Set m4 "=>"
+  EndIf
+  If "$cur" EQ "5"
+    Set m5 "=>"
+  EndIf
+
+  If "$n" EQ "list"
+    Echo "TheA1200 profiles for the clean disk (=> marks the active one)"
+    Echo ""
+    Echo "$m1 1  68020, AGA, RTG. The safe default."
+    Echo "$m2 2  68040, no JIT, AGA, RTG. Best so far for heavy AGA demos."
+    Echo "$m3 3  68040, no JIT, lighter frame skipping. A test."
+    Echo "$m4 4  68040 with the JIT. Experimental, can crash."
+    Echo "$m5 5  68020, ECS chipset, for ECS demos."
+    Skip END
+  EndIf
+
+  ; The buttons give 1 to 5, and Cancel (the last one) gives 0.
+  RequestChoice >T:pchoice "TheA1200 profiles" "Choose a profile (=> is the active one):*N*N$m1 1  68020, AGA, RTG. The safe default.*N$m2 2  68040, no JIT, AGA, RTG. Best for heavy AGA demos.*N$m3 3  68040, no JIT, lighter frame skipping. A test.*N$m4 4  68040 with the JIT. Experimental, can crash.*N$m5 5  68020, ECS chipset, for ECS demos." "1" "2" "3" "4" "5" "Cancel"
+  Set n ""
+  Search >NIL: T:pchoice "1" QUIET
+  If NOT WARN
+    Set n "1"
+  EndIf
+  Search >NIL: T:pchoice "2" QUIET
+  If NOT WARN
+    Set n "2"
+  EndIf
+  Search >NIL: T:pchoice "3" QUIET
+  If NOT WARN
+    Set n "3"
+  EndIf
+  Search >NIL: T:pchoice "4" QUIET
+  If NOT WARN
+    Set n "4"
+  EndIf
+  Search >NIL: T:pchoice "5" QUIET
+  If NOT WARN
+    Set n "5"
+  EndIf
+  Delete >NIL: T:pchoice QUIET
+  If "$n" EQ ""
+    Skip END
+  EndIf
+EndIf
+
+Set f ""
+If "$n" EQ "1"
+  Set f "clean_agartg.cfg"
+EndIf
+If "$n" EQ "2"
+  Set f "clean_aga040nojit.cfg"
+EndIf
+If "$n" EQ "3"
+  Set f "clean_aga040nojit_fr3.cfg"
+EndIf
+If "$n" EQ "4"
+  Set f "clean_aga040jit.cfg"
+EndIf
+If "$n" EQ "5"
+  Set f "clean_demosrtg.cfg"
+EndIf
+
+If "$f" EQ ""
+  Echo "No profile number $n. Run Profile list to see the list."
+  Skip END
+EndIf
+
+If NOT EXISTS $d/$f
+  Echo "The file $d/$f is missing."
+  Skip END
+EndIf
+
+Copy >NIL: $d/$f TO $t
+If "$gui" EQ "1"
+  RequestChoice >NIL: "TheA1200 profiles" "Profile $n ($f) is now active.*N*NGo back to the Carousel with the button on the box*Nand start the disk again.*NA soft reset does not read the new profile." "OK"
+Else
+  Echo "Profile $n ($f) is now active."
+  Echo "Go back to the Carousel with the button on the box and start the disk"
+  Echo "again. A soft reset does not read the new profile."
+EndIf
+
+Lab END

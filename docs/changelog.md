@@ -9,6 +9,9 @@ What changed, newest first. Dates are in the form year-month-day.
 
 ## Unreleased
 
+- Added: a `Profile` script that lists the profiles of the clean disk in a
+  requester, marks the active one and switches with one click. A new page,
+  "Fine-tuning Workbench", describes it and how to put it on the desktop.
 - Added: a short question and answer on why no ready-made image is offered.
 - Added: more AGA demo ratings (including a new subsection for demos that run
   without WHDLoad), and the firmware and Amiberry versions at the top of the

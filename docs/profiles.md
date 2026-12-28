@@ -18,6 +18,11 @@ Each `Use...` script copies one profile over that file.
 
 ## How to switch profile
 
+The quickest way for the clean disk is the `Profile` menu: double-click its
+icon in `USB:Profiles`, choose a number, and carry on with step 3 below. See
+[Fine-tuning Workbench](workbench-tuning.html) for the menu and for putting it
+on the desktop. The older `Use...` scripts do the same one profile at a time:
+
 1. In Workbench, open `USB:Profiles` and double-click one of the `Use...`
    icons, or run it from a Shell, for example
    `Execute USB:Profiles/UseCleanAGARTG`.
