@@ -4,14 +4,9 @@
 !/README.md
 !/LICENSE
 !/profiles/
-!/cfg-variants/
 !/docs/
 !/amiberry/
 !/scripts/
-!/*.py
-!/*.sh
-!/excludes.txt
-!/units.txt
 
 # Temporary helper, already used
 profiles/AddStuffAssign

@@ -9,6 +9,9 @@ What changed, newest first. Dates are in the form year-month-day.
 
 ## Unreleased
 
+- Changed: the helper scripts that sat in the top folder now live in
+  `scripts/`, with the sample unit lists in `scripts/examples/`. The tuning
+  configurations moved to `profiles/Old/variants/`.
 - Added: a `Profile` script that lists the profiles of the clean disk in a
   requester, marks the active one and switches with one click. A new page,
   "Fine-tuning Workbench", describes it and how to put it on the desktop.

@@ -27,14 +27,17 @@ demos are included, and `.gitignore` keeps them out.
 - `amiberry/` Amiberry configuration templates for building the system disk,
   and `scripts/make-amiberry-configs.sh` to write them with your own paths.
 - `profiles/` the emulator profiles, the `Use...` switch scripts and a
-  README that is also copied to the stick.
-- `cfg-variants/` the configurations tried while tuning performance.
+  README that is also copied to the stick. `profiles/Old/` holds earlier
+  experiments, including the configurations tried while tuning performance
+  (`profiles/Old/variants/`).
 - `docs/Demos-to-watch.txt` a list of demos with how well each runs.
-- `find-unfriendly-units.py`, `make-missing-icons.py`, `pack-units.sh`,
-  `apply-glow-drawers.py` prepare the game collection for an exFAT stick
-  (illegal names, missing icons, GlowIcons drawer icons).
-- `write-image.sh` writes a prepared exFAT disk image to the stick with `dd`.
-  Read it before running it: it uses `sudo` and writes to a raw disk.
+- `scripts/find-unfriendly-units.py`, `scripts/make-missing-icons.py`,
+  `scripts/pack-units.sh` and `scripts/apply-glow-drawers.py` prepare the game
+  collection for an exFAT stick (illegal names, missing icons, GlowIcons
+  drawer icons). `scripts/examples/` holds sample output of the first one.
+- `scripts/write-image.sh` writes a prepared exFAT disk image to the stick
+  with `dd`. Read it before running it: it uses `sudo` and writes to a raw
+  disk.
 
 ## How profiles work
 

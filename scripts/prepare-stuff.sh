@@ -17,7 +17,7 @@ set -eu
 tree=${1:?usage: prepare-stuff.sh TREE GLOW_DIR BACKUP_TAR}
 glow=${2:?missing GLOW_DIR}
 backup=${3:?missing BACKUP_TAR}
-here=$(cd "$(dirname "$0")/.." && pwd)
+here=$(cd "$(dirname "$0")" && pwd)
 sys="$glow/Prefs/Env-Archive/Sys"
 
 # Replace drawer icons of any size with the Glow drawer, keeping a backup.

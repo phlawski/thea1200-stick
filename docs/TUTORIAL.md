@@ -400,9 +400,10 @@ scripts/prepare-stuff.sh ~/thea1200-build/stuff ~/thea1200-build/glow/GlowIcons3
 The script keeps a tar backup of the replaced drawer icons.
 
 **Illegal names.** exFAT cannot store file names containing `: * ? " < > |`.
-`find-unfriendly-units.py` lists the units that contain such names and
-`pack-units.sh` packs those into `.lha` archives (kept in `Stuff/Packed`).
-`make-missing-icons.py` adds drawer icons for unit folders that have none.
+`scripts/find-unfriendly-units.py` lists the units that contain such names and
+`scripts/pack-units.sh` packs those into `.lha` archives (kept in
+`Stuff/Packed`). `scripts/make-missing-icons.py` adds drawer icons for unit
+folders that have none.
 See the comments at the top of each script.
 
 ## 7. Write the stick
@@ -435,7 +436,7 @@ See the comments at the top of each script.
    ```
 
 Copying 180,000 small files through Finder is slow. The repository also
-contains `write-image.sh`, which writes a prepared exFAT image to the stick
+contains `scripts/write-image.sh`, which writes a prepared exFAT image to the stick
 with `dd`. It uses `sudo` and a raw disk, so read it and change the checks
 before you use it.
 
