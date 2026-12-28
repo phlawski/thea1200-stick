@@ -417,9 +417,13 @@ See the comments at the top of each script.
    - `Stuff/`: the prepared tree from Section 6
    - the vendor files that came with the box, unchanged (`thea1200_system.*`,
      `thea1200_work.vhd`, `RTGPatch`, if you have them)
-3. The repository does not track `.info` icon files, so the `Use...` scripts
-   have no icon on a fresh stick. Run them from a Shell instead, for example
+3. The `Profile` menu script comes with its own icon (`Profile.info`), so
+   double-click it to switch profile. The repository does not track any other
+   `.info` icon files, so the older `Use...` scripts have no icon on a fresh
+   stick. Run them from a Shell instead, for example
    `Execute USB:Profiles/UseCleanAGARTG`, or give each one an icon of your own.
+   See [Fine-tuning Workbench](workbench-tuning.html) for putting `Profile` on
+   the desktop.
 4. The profile files contain the ROM path `/tmp/mnt/usb0/A1200.47.115.rom`
    and the line `filesystem2=rw,USB:USB:/tmp/mnt/usb0,-128`, which is how the
    stick appears as `USB:` inside the Amiga. Do not change them.

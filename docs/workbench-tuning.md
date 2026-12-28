@@ -16,7 +16,8 @@ that profile over `thea1200_clean.cfg`. As with every profile change, go back
 to the Carousel with the button on the box and start the disk again for the
 change to take effect.
 
-Double-click the `Profile` icon in `USB:Profiles` to use it. From a Shell:
+Double-click the `Profile` icon in `USB:Profiles` to use it. The icon is a small
+mixer panel with five sliders and is part of the repository. From a Shell:
 
 | Command | What it does |
 |---|---|
