@@ -436,8 +436,9 @@ See the comments at the top of each script.
    ```
 
 Copying 180,000 small files through Finder is slow. The repository also
-contains `scripts/write-image.sh`, which writes a prepared exFAT image to the stick
-with `dd`. It uses `sudo` and a raw disk, so read it and change the checks
+contains `scripts/write-image.sh`, which writes a prepared exFAT image to the
+stick with `dd`: `scripts/write-image.sh IMAGE DISK`. It uses `sudo` and a raw
+disk, so read it and change the checks (it expects a particular USB stick)
 before you use it.
 
 ## 8. First boot on the box

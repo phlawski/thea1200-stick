@@ -9,6 +9,8 @@ What changed, newest first. Dates are in the form year-month-day.
 
 ## Unreleased
 
+- Changed: `scripts/write-image.sh` takes the image and the disk as
+  arguments instead of a fixed image path.
 - Changed: the helper scripts that sat in the top folder now live in
   `scripts/`, with the sample unit lists in `scripts/examples/`. The tuning
   configurations moved to `profiles/Old/variants/`.

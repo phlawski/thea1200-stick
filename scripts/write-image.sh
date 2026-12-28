@@ -5,11 +5,11 @@
 # removable USB disk that identifies as "DataTraveler 3.0" and is about 62 GB.
 # Only the first COUNT blocks of 4 MiB are written (the rest of the image is zeros).
 #
-# Usage: write-image.sh [DISK]    e.g. write-image.sh disk4   (default: disk4)
+# Usage: write-image.sh IMAGE DISK    e.g. write-image.sh stick.img disk4
 set -eu
 
-disk=${1:-disk4}
-image="$HOME/Amiga/thea1200-stick/stick.img"
+image=${1:?usage: write-image.sh IMAGE DISK}
+disk=${2:?usage: write-image.sh IMAGE DISK}
 count=6400
 
 # Print a field from `diskutil info` for the target disk.
