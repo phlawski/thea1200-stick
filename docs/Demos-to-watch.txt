@@ -101,8 +101,16 @@ A1200 Demo                     Complex      1993  10/10  No issues. It loops
 Crazy Sexy Cool                Essence      1995  9/10   One small slowdown
                                                          (tested on an
                                                          earlier profile).
-Origin                         Complex      1993  7/10   Slowdowns in the
-                                                         same two spots.
+Origin                         Complex      1993  6/10   Slowdowns in the
+                                                         same two spots. Some
+                                                         textures seem not to
+                                                         be drawn: they flash
+                                                         up for a split second
+                                                         now and then, so they
+                                                         should be there. The
+                                                         same on the 68020 and
+                                                         the 68040 without
+                                                         JIT.
 Artificial Paradise            NGC          1994  8/10   Not bad overall,
                                                          with one bigger
                                                          slowdown.
@@ -155,6 +163,9 @@ The Engine                     Ramses       1997  6/10   A bit of a slideshow,
                                                          the same and 320x100
                                                          looks worse, so
                                                          choose 320x200.
+                                                         It runs a lot better
+                                                         on the experimental
+                                                         68040 JIT profile.
 Explorer                       Delight      1994  4/10   Many big slowdowns,
                                                          and the music is
                                                          badly affected.

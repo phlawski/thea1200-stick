@@ -75,7 +75,7 @@ froze animations in another.
 | Cuzco | Oxygene | 1994 | 10/10 | Perfect. |
 | A1200 Demo | Complex | 1993 | 10/10 | No issues. It loops forever by design, and the F10 quit key from WHDLoad does not work on this one (minor). |
 | Crazy Sexy Cool | Essence | 1995 | 9/10 | One small slowdown (tested on an earlier profile). |
-| Origin | Complex | 1993 | 7/10 | Slowdowns in the same two spots. |
+| Origin | Complex | 1993 | 6/10 | Slowdowns in the same two spots. Some textures seem not to be drawn: they flash up for a split second now and then, so they should be there. The same on the 68020 and the 68040 without JIT. |
 | Artificial Paradise | NGC | 1994 | 8/10 | Not bad overall, with one bigger slowdown. |
 | The Animatunes | NGC | 1994 | 8.5/10 | One slowdown in one place, otherwise perfect. |
 | Atome | Skarla | 1996 | 10/10 | Perfect. |
@@ -92,7 +92,7 @@ froze animations in another.
 | Dirt | Mystic | 1994 | 10/10 | Perfect. |
 | The Dog's Cogs | Nerve Axis | 1995 | 10/10 | A very cool music disk, so no surprise. |
 | Empty Head | Rednex | 1993 | 10/10 | Perfect. |
-| The Engine | Ramses | 1997 | 6/10 | A bit of a slideshow, but the music is not affected. The demo lets you choose 320x200 or 320x100: they perform about the same and 320x100 looks worse, so choose 320x200. |
+| The Engine | Ramses | 1997 | 6/10 | A bit of a slideshow, but the music is not affected. The demo lets you choose 320x200 or 320x100: they perform about the same and 320x100 looks worse, so choose 320x200. It runs a lot better on the experimental 68040 JIT profile. |
 | Explorer | Delight | 1994 | 4/10 | Many big slowdowns, and the music is badly affected. |
 | Faktory | Virtual Dreams & Fairlight | 1995 | 9.5/10 | One small slowdown in one part. |
 | Friday At Eight | Polka Brothers | 1994 | 1/10 | Only the music plays and the screen just changes colour. Something does not render at all. To be checked later, for example against a current Amiberry on a Mac. |
