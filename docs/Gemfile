@@ -1,0 +1,10 @@
+# Gems for previewing the documentation site locally (see scripts/serve-docs.sh).
+# GitHub Pages builds the site by itself and ignores this file.
+source "https://rubygems.org"
+
+gem "jekyll", "~> 4.3"
+gem "just-the-docs"
+gem "jekyll-remote-theme"
+# GitHub Pages adds a default layout to pages without one; this does the same locally.
+gem "jekyll-default-layout"
+gem "webrick"

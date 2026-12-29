@@ -6,6 +6,7 @@ baseurl: /thea1200-stick
 remote_theme: just-the-docs/just-the-docs
 plugins:
   - jekyll-remote-theme
+  - jekyll-default-layout
 
 search_enabled: true
 heading_anchors: true
@@ -18,3 +19,6 @@ aux_links_new_tab: true
 # Keep the plain-text originals out of the site.
 exclude:
   - Demos-to-watch.txt
+  - Gemfile
+  - Gemfile.lock
+  - vendor
