@@ -85,7 +85,10 @@ Make one working folder and keep everything in it, for example
 ```
 ~/thea1200-build/
     cd/            the AmigaOS 3.2 CD, mounted here (not copied)
-    updates/       the 3.2.x update archives, extracted
+    updates/       the 3.2.3 update package, extracted:
+                     ADFs/  Update3.2.3.adf, Classes3.2.3.adf, Extras3.2.3.adf,
+                            Locale3.2.3-UK.adf, DiskDoctor3.2.3.adf
+                     ROMs/  A1200.47.115.rom
     share/         shown inside the emulated Amiga as Share:
     stuff/         the extracted games and demos, shown as Stuff:
     system.img     the system disk you build in Section 4
@@ -229,36 +232,42 @@ seconds before the Workbench appears. Wait for it.
 The 3.2.3 package is cumulative for 3.2, 3.2.1 and 3.2.2, so one update is
 enough.
 
-Double-clicking an ADF from a Mac folder fails with "Could not mount disk image
-file". Put the disks into Amiberry's floppy drives instead, and do it **in the
-configuration, before the emulation starts**:
+Start the update with the `Build-Update` configuration from 4.2. It is ready
+to use, and you do not have to insert anything by hand. It already has:
+
+- `A1200.47.115.rom` from the update package (`ROMs/`) as the Kickstart, as
+  Hyperion advises. With the older 47.96 ROM from the CD the installer asks for
+  an extra "Modules" disk and for your machine model, and a wrong model leaves
+  the disk unbootable. With the 3.2.3 ROM it never asks.
+- the same `system.img`, the `AmigaOS3.2CD` directory drive and `Share`.
+- the four update disks in the floppy drives:
 
 ```
 DF0 Update3.2.3     DF1 Classes3.2.3     DF2 Extras3.2.3     DF3 Locale3.2.3-UK
 ```
 
-Amiberry shows a red note ("Changes to connected floppy drives require
-resetting the emulated Amiga before AmigaOS can detect them") if you load a
-disk into an empty drive while the emulation is running, and the Amiga then
-never sees that disk. Only a drive that already had a disk when the emulation
-started can have its disk swapped later. Save the configuration, quit the
-emulation and start it again.
-
-Start the update with the `Build-Update` configuration, which uses
-`A1200.47.115.rom` from the update package (`ROMs/`), as Hyperion advises. With
-the older 47.96 ROM from the CD the installer asks for an extra "Modules" disk
-and for your machine model, and a wrong model leaves the disk unbootable. With
-the 3.2.3 ROM it never asks.
+If you build the configuration yourself, put the disks into the drives in the
+configuration, **before the emulation starts**. Double-clicking an ADF from a
+Mac folder fails with "Could not mount disk image file". Amiberry also shows a
+red note ("Changes to connected floppy drives require resetting the emulated
+Amiga before AmigaOS can detect them") if you load a disk into an empty drive
+while the emulation is running, and the Amiga then never sees that disk. Only a
+drive that already had a disk when the emulation started can have its disk
+swapped later. Save the configuration, quit the emulation and start it again.
 
 Once Workbench is up, open the `Update3.2.3` disk and start its installer.
 
 ![The update installer's first screen: it updates 3.2(.1-2) installations to Release 3.2.3](images/update-start.png)
 
-It later asks for `DiskDoctor3.2.3`: swap it into DF3 (press
-F12, use DF3's eject button, choose the new file with its `...` button, resume,
-then press Proceed). Pick the 3.2.3 file, not the 3.2.2 one. Never press
-Reload: it restarts the Amiga and interrupts the update. The installer asks
-for the Locale disk again later, so swap `Locale3.2.3-UK` back into DF3.
+It later stops and asks for `DiskDoctor3.2.3`:
+
+![The installer asking for the Amiga DiskDoctor disk version 3.2.3 in any floppy drive](images/update-diskdoctor-prompt.png)
+
+Swap it into DF3: press F12, use DF3's eject button, choose the new file
+(`updates/ADFs/DiskDoctor3.2.3.adf`) with its `...` button, resume, then press
+Proceed. Pick the 3.2.3 file, not the 3.2.2 one. Never press Reload: it restarts the Amiga and interrupts the
+update. The installer asks for the Locale disk again later, so swap
+`Locale3.2.3-UK` back into DF3.
 
 ![The installer asking for the Amiga Locale 3.2.3-UK disk in any floppy drive](images/update-locale-prompt.png)
 
@@ -266,10 +275,6 @@ At the end it asks you to remove all floppies: eject DF0 to DF3 and press
 **Proceed** (or Reboot, if it asks for one).
 
 ![The installer reporting that Update 3.2.3 is complete and that the Amiga must be rebooted](images/update-complete.png)
-
-The installer stops with this prompt:
-
-![The installer asking for the Amiga DiskDoctor disk version 3.2.3 in any floppy drive](images/update-diskdoctor-prompt.png)
 
 Do not interrupt the update. A half-applied update can leave a disk that boots
 to a plain Shell with "LoadModule failed". If that happens, start again from

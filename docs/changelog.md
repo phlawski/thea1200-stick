@@ -7,6 +7,13 @@ nav_order: 5
 
 What changed, newest first. Dates are in the form year-month-day.
 
+## 2026-12-29: recommended 68040 profile and tutorial fixes
+
+- Fixed: Section 4.4 now says that the `Build-Update` configuration is ready to
+  use, with the ROM and the four update disks already set, and it lists the
+  `updates/ADFs` and `updates/ROMs` folders. The DiskDoctor screenshot now sits
+  where the prompt is described, and the DiskDoctor file is named.
+
 ## 2026-12-28: profile menu and 68040 profile
 
 - Changed: the helper scripts that sat in the top folder now live in
