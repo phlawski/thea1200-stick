@@ -100,6 +100,7 @@ another, although The Engine ran a lot better with it.
 | Glow | The Black Lotus | 1996 | 7.5/10 | Not too bad, but some slowdowns. The music is affected at one slowdown spot. |
 | Goa | The Black Lotus | 1996 | 10/10 | Perfect. |
 | Harmagedon | Infect | 1993 | 10/10 | Perfect. |
+| When We Ride On Our Enemies | Skarla | 1999 | 9.5/10 | Rated on the 68040 JIT profile, not the 68020 one: pretty much brilliant. The demo needs an FPU, which the 68040 profiles provide. |
 
 ### AGA demos without WHDLoad
 

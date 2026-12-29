@@ -22,6 +22,8 @@ What changed, newest first. Dates are in the form year-month-day.
   use, with the ROM and the four update disks already set, and it lists the
   `updates/ADFs` and `updates/ROMs` folders. The DiskDoctor screenshot now sits
   where the prompt is described, and the DiskDoctor file is named.
+- Added: a rating for "When We Ride On Our Enemies" (9.5/10 on the 68040 JIT
+  profile).
 
 ## 2026-12-28: profile menu and 68040 profile
 
