@@ -1,3 +1,3 @@
-; Switch the clean 3.2.3 disk: AGA with RTG: 68020, JIT
+; Switch the clean 3.2.3 disk: 68020, JIT, AGA, RTG
 Copy USB:Profiles/clean_agartgjit.cfg TO USB:thea1200_clean.cfg
-RequestChoice >NIL: "TheA1200 clean disk profile" "AGA with RTG, 68020, JIT*NReboot and start thea1200_clean.vhd from the Carousel to apply." "OK"
+RequestChoice >NIL: "TheA1200 clean disk profile" "68020, JIT, AGA, RTG*NReboot and start thea1200_clean.vhd from the Carousel to apply." "OK"

@@ -25,25 +25,29 @@ the active one. The Use... scripts below do the same one profile at a time:
 
 PROFILES FOR THE CLEAN DISK (thea1200_clean.vhd, Kickstart 47.115)
 ------------------------------------------------------------------
-UseCleanDemosRTG   68020, no JIT, ECS chipset, RTG kept for Workbench, frame
-                   skipping and relaxed blitter timing. For ECS demos.
-UseCleanAGARTG     As above with the AGA chipset and heavier frame skipping.
-                   For AGA demos and games.
-UseCleanAGA040NoJIT  RECOMMENDED. As UseCleanAGARTG with a 68040 and FPU, no JIT. Needs the
-                   CPU libraries on the disk (see the tutorial). Heavy AGA
-                   demos run better than on the 68020. Uses lighter
-                   frame skipping (3 instead of 4): a little smoother.
-UseCleanAGA040JIT  As above with the JIT. Experimental: one demo crashed the
-                   system and another stopped animating. Not recommended.
-UseCleanAGARTGJIT  UseCleanAGARTG with the JIT switched on: a 68020 with the
-                   JIT, AGA, RTG. Experimental, for comparing the JIT on the
-                   68020 with the 68040 profiles.
+Each line gives CPU, JIT, chipset and RTG, in the same order as the Profile
+menu (the number is the menu entry).
+
+1 UseCleanAGARTG        68020, no JIT, AGA, RTG. Safe fallback. Frame skipping
+                        and relaxed blitter timing.
+2 UseCleanAGA040NoJIT   68040, no JIT, AGA, RTG. RECOMMENDED. As 1 with an FPU
+                        and lighter frame skipping (3 instead of 4: a little
+                        smoother). Needs the CPU libraries on the disk (see
+                        the tutorial). Heavy AGA demos run better than on 1.
+3 UseCleanAGA040JIT     68040, JIT, AGA, RTG. Experimental: one demo crashed
+                        the system and another stopped animating. Not
+                        recommended.
+4 UseCleanDemosRTG      68020, no JIT, ECS, RTG. For ECS demos. Frame skipping
+                        and relaxed blitter timing.
+5 UseCleanAGARTGJIT     68020, JIT, AGA, RTG. Experimental. 1 with the JIT and
+                        the FPU JIT switched on, for comparing the JIT on the
+                        68020 with the 68040 profiles.
 
 PROFILES FOR THE OLDER DISK (thea1200_wb322.vhd, Kickstart 47.96)
 -----------------------------------------------------------------
-UseDemosRTG        ECS demos with RTG.
-UseAGARTG          AGA with RTG, 68020, no JIT.
-Use68040NoJIT      68040 with FPU and no JIT. A fast Workbench with clean music.
+UseDemosRTG        68020, no JIT, ECS, RTG. For ECS demos.
+UseAGARTG          68020, no JIT, AGA, RTG.
+Use68040NoJIT      68040, no JIT, RTG. A fast Workbench with clean music.
 
 The Old folder holds earlier experiments that were replaced by the profiles
 above. They still work: copy one of the .cfg files over the active .cfg by

@@ -90,16 +90,16 @@ If "$show" EQ "1"
   If "$n" EQ "list"
     Echo "TheA1200 profiles for the clean disk (=> marks the active one)"
     Echo ""
-    Echo "$m1 1  68020, AGA, RTG. The safe default."
-    Echo "$m2 2  68040, no JIT, AGA, RTG. Best so far for heavy AGA demos."
-    Echo "$m3 3  68040 with the JIT. Experimental, can crash."
-    Echo "$m4 4  68020, ECS chipset, for ECS demos."
-    Echo "$m5 5  68020 with the JIT, AGA, RTG. Experimental, can crash."
+    Echo "$m1 1  68020, no JIT, AGA, RTG. Safe fallback."
+    Echo "$m2 2  68040, no JIT, AGA, RTG. Recommended: best for heavy AGA demos."
+    Echo "$m3 3  68040, JIT, AGA, RTG. Experimental, can crash."
+    Echo "$m4 4  68020, no JIT, ECS, RTG. For ECS demos."
+    Echo "$m5 5  68020, JIT, AGA, RTG. Experimental, can crash."
     Skip END
   EndIf
 
   ; The buttons give 1 to 5, and Cancel (the last one) gives 0.
-  RequestChoice >T:pchoice "TheA1200 profiles" "Choose a profile (=> is the active one):*N*N$m1 1  68020, AGA, RTG. The safe default.*N$m2 2  68040, no JIT, AGA, RTG. Best for heavy AGA demos.*N$m3 3  68040 with the JIT. Experimental, can crash.*N$m4 4  68020, ECS chipset, for ECS demos.*N$m5 5  68020 with the JIT, AGA, RTG. Experimental." "1" "2" "3" "4" "5" "Cancel"
+  RequestChoice >T:pchoice "TheA1200 profiles" "Choose a profile (=> is the active one):*N*N$m1 1  68020, no JIT, AGA, RTG. Safe fallback.*N$m2 2  68040, no JIT, AGA, RTG. Recommended: best for heavy AGA demos.*N$m3 3  68040, JIT, AGA, RTG. Experimental, can crash.*N$m4 4  68020, no JIT, ECS, RTG. For ECS demos.*N$m5 5  68020, JIT, AGA, RTG. Experimental, can crash." "1" "2" "3" "4" "5" "Cancel"
   Set n ""
   Search >NIL: T:pchoice "1" QUIET
   If NOT WARN

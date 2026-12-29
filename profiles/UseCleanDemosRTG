@@ -1,3 +1,3 @@
-; Switch the clean 3.2.3 disk: ECS demos with RTG: 68020, no JIT
+; Switch the clean 3.2.3 disk: 68020, no JIT, ECS, RTG
 Copy USB:Profiles/clean_demosrtg.cfg TO USB:thea1200_clean.cfg
-RequestChoice >NIL: "TheA1200 clean disk profile" "ECS demos with RTG*NReboot and start thea1200_clean.vhd from the Carousel to apply." "OK"
+RequestChoice >NIL: "TheA1200 clean disk profile" "68020, no JIT, ECS, RTG*NReboot and start thea1200_clean.vhd from the Carousel to apply." "OK"
