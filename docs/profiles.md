@@ -38,6 +38,11 @@ on the desktop. The `Use...` scripts do the same one profile at a time:
 
 ## Profiles for the clean disk
 
+The `Profile` menu lists them with the active one marked `=>`. The numbers are
+the ones in the first column below.
+
+![The Profile requester on the Workbench desktop, showing five profiles with an arrow on number 2 and buttons 1 to 5 and Cancel](images/profile-menu.png)
+
 | Menu | Script | Configuration | What it does |
 |---|---|---|---|
 | 1 | `UseCleanAGARTG` | `clean_agartg.cfg` | 68020, no JIT, AGA chipset, RTG kept for Workbench, frame skipping and relaxed blitter timing. The safe fallback, for AGA demos and games. |
