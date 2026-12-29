@@ -35,6 +35,9 @@ UseCleanAGA040NoJIT  RECOMMENDED. As UseCleanAGARTG with a 68040 and FPU, no JIT
                    frame skipping (3 instead of 4): a little smoother.
 UseCleanAGA040JIT  As above with the JIT. Experimental: one demo crashed the
                    system and another stopped animating. Not recommended.
+UseCleanAGARTGJIT  UseCleanAGARTG with the JIT switched on: a 68020 with the
+                   JIT, AGA, RTG. Experimental, for comparing the JIT on the
+                   68020 with the 68040 profiles.
 
 PROFILES FOR THE OLDER DISK (thea1200_wb322.vhd, Kickstart 47.96)
 -----------------------------------------------------------------
@@ -48,8 +51,8 @@ hand if you want to try one.
 
 NOTES
 -----
-- The JIT caused crackling music on this machine, so every profile runs
-  without it.
+- The JIT caused crackling music on this machine, so only the two
+  experimental JIT profiles use it.
 - An ECS profile refuses AGA software ("needs AGA chipset"): use an AGA
   profile for AGA demos.
 - A 68040 profile needs the CPU libraries from the AmigaOS 3.2 CD, installed
