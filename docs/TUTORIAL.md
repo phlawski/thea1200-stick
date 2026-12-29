@@ -297,8 +297,9 @@ has:
 - Display: 720 x 568, hires, full window, 4:3 aspect. Without this Amiberry
   opens a tiny window.
 
-The JIT is not recommended. A 68040 profile is possible once the CPU libraries
-are installed, but it is still experimental: see "Optional: a 68040" below.
+The JIT is not recommended. The recommended profile for AGA demos and games is
+a 68040 without the JIT, which needs the CPU libraries: see "Install the CPU
+libraries" in Section 5.
 
 ## 5. Post-install setup
 
@@ -352,7 +353,11 @@ emulated CPU is not a real one, and the configuration has the JIT switched off.
 One note from the install: the 3.2 installer keeps your previous startup
 scripts in `SYS:Old`. It is harmless.
 
-### Optional: a 68040
+### Install the CPU libraries
+
+The recommended profile, a 68040 without the JIT, needs this step. A stick that
+only uses the 68020 profiles works without it, but then you miss the profile
+that runs heavy AGA demos best.
 
 Without a CPU library, a 68040 profile makes the 3.2 ROM complain that "a 68040
 or 68060 processor was found, but a corresponding CPU library is missing". The
@@ -378,8 +383,8 @@ installer. Copying the files by hand made even a 68020 boot raise an alert.
 4. Eject the floppies when asked and proceed. The Amiga reboots into the same
    Workbench, and a 68020 start still works.
 
-Then use the profiles `UseCleanAGA040NoJIT` or `UseCleanAGA040JIT` from
-`profiles/`. On the box, without the JIT, heavy AGA demos run better than on
+Then use the profile `UseCleanAGA040NoJIT` from `profiles/` (the JIT variant,
+`UseCleanAGA040JIT`, is experimental). On the box, without the JIT, heavy AGA demos run better than on
 the 68020, although SysInfo's speed figures are much lower. With the JIT, one
 demo crashed the whole system and another stopped animating, although The
 Engine ran a lot better. So use the no-JIT one.
@@ -417,8 +422,10 @@ See the comments at the top of each script.
 2. Copy to the root:
    - `A1200.47.115.rom`
    - `thea1200_clean.vhd`: your `system.img`, renamed
-   - `thea1200_clean.cfg`: a profile from `profiles/` (start with
-     `clean_agartg.cfg` or `clean_demosrtg.cfg`)
+   - `thea1200_clean.cfg`: a profile from `profiles/`. Start with
+     `clean_aga040nojit.cfg`, the recommended one (it needs the CPU libraries
+     from Section 5). `clean_agartg.cfg` is the 68020 fallback, and
+     `clean_demosrtg.cfg` is for ECS demos.
    - `Profiles/`: this repository's `profiles/` folder
    - `Stuff/`: the prepared tree from Section 6
    - the vendor files that came with the box, unchanged (`thea1200_system.*`,

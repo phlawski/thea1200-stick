@@ -9,6 +9,15 @@ What changed, newest first. Dates are in the form year-month-day.
 
 ## 2026-12-29: recommended 68040 profile and tutorial fixes
 
+- Changed: the 68040 without the JIT is now the recommended profile. Installing
+  the CPU libraries is no longer optional in the tutorial, and Section 7 tells
+  you to start with `clean_aga040nojit.cfg`. The profiles page and the
+  profiles README mark `UseCleanAGA040NoJIT` as recommended.
+- Changed: the profiles page now follows the `Profile` menu, with the menu
+  number, script and configuration file of each profile, and a short answer
+  on which one to use. It also fixes a wrong statement that every profile runs
+  without the JIT (profile 3 uses it), and adds a note that every profile uses
+  an 8 MB RTG card, because other users report crashes with larger sizes.
 - Fixed: Section 4.4 now says that the `Build-Update` configuration is ready to
   use, with the ROM and the four update disks already set, and it lists the
   `updates/ADFs` and `updates/ROMs` folders. The DiskDoctor screenshot now sits
