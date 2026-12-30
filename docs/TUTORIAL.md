@@ -515,6 +515,13 @@ Directory Opus 5 installed.
   best choice for heavy AGA demos. The JIT variant stays experimental: it
   crashed the box on one demo and froze animations in another, although The
   Engine ran a lot better with it.
+- **There is no 68060 on the box.** The box runs Amiberry-Lite 5.8.10 (built
+  in July 2025, with SDL 2.0.10 and the `malifb` video driver, as its About
+  screen shows). Its configuration screen has no 68060 option, so a
+  configuration with `cpu_model=68060` cannot start: the screen stays black
+  and the green LED never lights, although the Carousel still works. Tools
+  that offer a 68060, such as the community configurator, produce files that
+  firmware 1.0.5 cannot run. Use the 68040 profile instead.
 - A few demos still crash at the end or run slowly (for example Hardwired and
   Obvious Disaster). They are probably limits of the box's Amiberry.
 - Some games from CaffeineOS that are not WHDLoad packages (plain game
