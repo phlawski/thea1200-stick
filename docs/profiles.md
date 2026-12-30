@@ -76,3 +76,9 @@ The `Old` folder holds earlier experiments that the profiles above replaced.
 - Every profile uses an 8 MB RTG card (`gfxcard_size=8`). Other users have
   reported that larger sizes crash the box back to the Carousel, so leave it
   alone unless you have a reason. The size makes no difference to demos.
+- No key is assigned to open the Amiberry menu. The profiles only allow it
+  (`amiberry.ignore_gui=no`). F10 is the usual WHDLoad quit key, F1 to F9 are
+  often used by games and trainers, and the keyboard has no F11 or F12. If you
+  want a hotkey, add a line such as `amiberry.open_gui=<key>` to the
+  configuration, with a single key that your games do not use. The box's
+  Amiberry does not accept key combinations.

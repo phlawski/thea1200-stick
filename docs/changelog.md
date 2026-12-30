@@ -7,6 +7,24 @@ nav_order: 5
 
 What changed, newest first. Dates are in the form year-month-day.
 
+## 2026-12-30: 68020 JIT profile and clearer profile descriptions
+
+- Added: profile 5, `UseCleanAGARTGJIT` (`clean_agartgjit.cfg`): the first
+  profile with the JIT and the FPU JIT switched on, a 68020 with AGA and RTG.
+  It is experimental and was added to compare the JIT on the 68020 with the
+  68040 profiles. It has its own menu entry in `Profile`, and the menu
+  screenshot now shows five entries.
+- Changed: every profile is now described in the same way, as CPU, JIT,
+  chipset and RTG, in the `Profile` menu, the `Use...` scripts, the profiles
+  README and the profiles page.
+- Changed: the profiles no longer set `amiberry.open_gui=F10`. They keep
+  `amiberry.ignore_gui=no`, so the Amiberry menu can be opened, but assign no
+  key, because F10 is the usual WHDLoad quit key and the keyboard has no F11
+  or F12. The profiles page explains how to add a key.
+- Added: a known problem in the tutorial. The box runs Amiberry-Lite 5.8.10,
+  whose configuration screen has no 68060 option, so a configuration with
+  `cpu_model=68060` cannot start (black screen).
+
 ## 2026-12-29: recommended 68040 profile and tutorial fixes
 
 - Changed: the 68040 without the JIT is now the recommended profile. Installing
