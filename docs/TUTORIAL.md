@@ -6,9 +6,10 @@ nav_order: 2
 # Building the stick from scratch
 
 This walks through building the stick from nothing: an empty 64 GB USB stick,
-a new TheA1200, an original AmigaOS 3.2 CD from Hyperion and a downloaded
-CaffeineOS image. The result is a stick with a clean Workbench 3.2.3 system
-disk, a large collection of WHDLoad games and demos, and switchable emulator
+a new TheA1200, an original AmigaOS 3.2 CD from Hyperion and a collection of
+WHDLoad games and demos. The collection can come from a downloaded CaffeineOS
+image, as in this guide, or be your own. The result is a stick with a clean
+Workbench 3.2.3 system disk, the games and demos, and switchable emulator
 profiles.
 
 The steps are written for macOS with Amiberry. Linux works the same way for
@@ -39,11 +40,11 @@ downloads you are licensed to use.
 - An original AmigaOS 3.2 CD. Register it on the Hyperion site to download
   the 3.2.1, 3.2.2, 3.2.2.1 and 3.2.3 updates. The 3.2.3 package contains the
   newer Kickstart (47.115).
-- The CaffeineOS Storm disk image, downloaded from the
-  [4everamiga](https://4everamiga.net/index.html) site. It is only
-  the source of the games and demos, and it needs about 64 GB of free disk
-  space as a file. It is a big and slow download, so start it first and do the
-  other preparation while it runs.
+- Games and demos in WHDLoad format. Either the CaffeineOS Storm disk image,
+  downloaded from the [4everamiga](https://4everamiga.net/index.html) site, or
+  your own collection (see Section 2). The CaffeineOS image needs about 64 GB
+  of free disk space as a file. It is a big and slow download, so if you use
+  it, start it first and do the other preparation while it runs.
 - A Mac with [Amiberry](https://github.com/BlitterStudio/amiberry), Python 3,
   `lha`, and [amitools](https://github.com/cnvogelg/amitools)
   (`pip install amitools`, which provides `rdbtool` and `xdftool`).
@@ -60,11 +61,31 @@ downloads you are licensed to use.
 | SysInfo | [the SysInfo website](http://sysinfo.d0.se) |
 | Directory Opus 5 (optional) | [GitHub: BlitterStudio/dopus5, releases](https://github.com/BlitterStudio/dopus5/releases) (the AmigaOS 3 archive, `DOpus5_os3`) |
 | WHDLoad and the Kickstart images for it | the vendor's [THEA1200 WHDLoad page](https://retrogames.biz/support/thea1200/whdload/) |
-| iGame libraries (`render.library`, `guigfx.library`, three `.mcc` classes) | not downloaded: they come from the CaffeineOS image you already have, see below |
+| iGame, the game launcher (optional, see below) | [GitHub: MrZammler/iGame, releases](https://github.com/MrZammler/iGame/releases). The CaffeineOS tree already contains a copy. |
+| iGame libraries (`render.library`, `guigfx.library`, three `.mcc` classes) | from the CaffeineOS image if you use it, otherwise from Aminet, see below |
 
 The Glow icons are on the CD (see Section 6), so they need no download.
 
-The iGame libraries come from the system partition of CaffeineOS (`SDH0`).
+**iGame and its libraries.** iGame lists the games and starts them. With the
+CaffeineOS games it is already in the tree (`Games/WHDload/iGame`), and this
+guide takes its libraries from CaffeineOS too. With your own games you install
+it yourself: put the `iGame` folder from the release archive into
+`Stuff/Games/WHDload/` (it can sit anywhere; this is where the guide expects
+it). It needs MUI 3.8 and the NList classes (Section 5 installs both) and
+`TextEditor.mcc`, which you put into `share/igame/mui/` (Section 3).
+`guigfx.library`, `render.library`, `Guigfx.mcc` and `Urltext.mcc` are
+optional: without them iGame still works, with the "No GuiGfx" setting and no
+scaled screenshots. The setup script copies whichever of them it finds in
+`share/igame/` and skips the ones that are missing. Aminet has them:
+[guigfxlib](https://aminet.net/dev/misc/guigfxlib.lha),
+[renderlib](https://aminet.net/dev/misc/renderlib.lha),
+[MCC_Guigfx](https://aminet.net/dev/mui/MCC_Guigfx.lha),
+[MCC_Urltext](https://aminet.net/dev/mui/MCC_Urltext.lha) and
+[MCC_TextEditor_68k](https://aminet.net/dev/mui/MCC_TextEditor_68k.lha). Only
+the iGame copy from CaffeineOS has been tested on the box, so treat the
+current release as untested.
+
+If you use CaffeineOS, the libraries come from its system partition (`SDH0`).
 Export and extract it the same way as in Section 2:
 
 ```
@@ -94,9 +115,28 @@ Make one working folder and keep everything in it, for example
     system.img     the system disk you build in Section 4
 ```
 
-## 2. Get the games and demos out of CaffeineOS
+## 2. Get the games and demos
 
-CaffeineOS is distributed as a disk image (`.img`, about 64 GB as a file) that
+The stick only needs one folder tree, `Stuff/`, which the Amiga sees as
+`Stuff:`. Nothing else depends on where its contents come from, so use
+whichever option suits you, or both.
+
+**Your own games and demos.** Skip the rest of this section and build the same
+layout yourself, with one folder per WHDLoad game or demo (the folder holds the
+`.slave` file and the game data):
+
+```
+Stuff/
+    Games/WHDload/    AGA/, ECS-OCS/, NTSC/, ... each split into 0, A to Z
+    Demos/WhdLoad/
+    Music/
+```
+
+Only `Games/WHDload` and `Demos/WhdLoad` matter for iGame. The letter folders
+are a convention to keep each folder small, not a requirement. Put the tree in
+`~/thea1200-build/stuff` and carry on with Section 3.
+
+**CaffeineOS.** CaffeineOS is distributed as a disk image (`.img`, about 64 GB as a file) that
 is normally written to an SD card for a PiStorm. You do not need an SD card or
 a PiStorm: use the downloaded image file directly. It holds a PFS3 partition,
 which macOS cannot mount. [amiga-pfs3-extract](https://github.com/phlawski/amiga-pfs3-extract)
@@ -110,7 +150,8 @@ python3 extract.py extract sdh1.img -d Games Demos Music -o ~/thea1200-build/stu
 ```
 
 The output is a plain folder tree with `Games` and `Demos`, each full of
-WHDLoad "units" (one folder per game or demo, with its own icon).
+WHDLoad "units" (one folder per game or demo, with its own icon). It is the
+`stuff` folder of Section 1.
 
 ## 3. Prepare the `Share:` folder
 
@@ -126,7 +167,7 @@ type long commands into the emulator; you run a script from the folder. Put thes
 | `xad` | the unpacked xadmaster package (`Libs/xadmaster.library`, `Libs/xad`, `Libs/xadSpecial`) |
 | `mui/mui` | the unpacked MUI 3.8 user package |
 | `nlist/MCC_NList` | MCC_NList 0.128 (GitHub `amiga-mui/nlist`, release 0.128) |
-| `igame` | `render.library`, `guigfx.library`, and an `mui` folder with the `.mcc` classes iGame needs |
+| `igame` | `render.library`, `guigfx.library`, and an `mui` folder with the `.mcc` classes iGame needs (see Section 1 for what is optional) |
 | `reqtools`, `hippo`, `SysInfo`, `dopus5` | the unpacked programs, for `Setup-Extras` |
 
 Copy `scripts/amiga/Setup-System` and `scripts/amiga/Setup-Extras` into
@@ -394,7 +435,8 @@ Engine ran a lot better. So use the no-JIT one.
 Two Workbench 3.2.3 quirks matter here.
 
 **Hammer icons.** CaffeineOS drawers with the old large icon show as a
-hammer. Replace every drawer icon with the Glow drawer, keep the `.info`
+hammer. (Your own games only need this step if their drawers have no icon or
+the same old icons.) Replace every drawer icon with the Glow drawer, keep the `.info`
 files (Workbench hides folders without one), and give every `iGame.info` a
 proper tool icon. The shipped `iGame.info` files are plain PNG files, so
 Workbench asks "Execute a file" instead of starting iGame.
@@ -462,7 +504,12 @@ before you use it.
 3. Workbench 3.2.3 appears with the stick on the desktop as `USB:`. `Stuff:`
    is an assign to `USB:Stuff`, so it does not show as an icon, but iGame and
    the file requesters find it. Start iGame from `Stuff:Games/WHDload` or
-   `Stuff:Demos/WhdLoad`.
+   `Stuff:Demos/WhdLoad`. With your own games, add those folders under
+   Settings, Game Repositories and run Actions, Scan Repositories once. Do not
+   scan again over a list that already has entries: the old entries stay and
+   the scan adds the games again, so every title shows twice, the second time
+   as "Title [1]". To rebuild the list, delete its `gameslist.csv` first (this
+   also loses play counts and favourites).
 4. Switch profile from `USB:Profiles` (see `profiles/README.txt`), go back to
    the Carousel with the box button, and start the disk again.
 5. Shut the box down from the Carousel (Settings, Shutdown device), then check

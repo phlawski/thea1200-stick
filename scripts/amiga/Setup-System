@@ -41,9 +41,15 @@ EndIf
 Assign MUI: SYS:MUI
 Assign LIBS: MUI:Libs ADD
 Copy Share:nlist/MCC_NList/Libs/MUI/AmigaOS3/#? TO MUI:Libs/mui/
-Copy Share:igame/render.library TO LIBS:
-Copy Share:igame/guigfx.library TO LIBS:
-Copy Share:igame/mui/#? TO MUI:Libs/mui/
+If EXISTS Share:igame/render.library
+  Copy Share:igame/render.library TO LIBS:
+EndIf
+If EXISTS Share:igame/guigfx.library
+  Copy Share:igame/guigfx.library TO LIBS:
+EndIf
+If EXISTS Share:igame/mui
+  Copy Share:igame/mui/#? TO MUI:Libs/mui/
+EndIf
 
 Echo "4/6 Startup: MUI: and Stuff: assigns"
 Search S:User-Startup "Assign MUI:" QUIET

@@ -21,7 +21,8 @@ clone it (`git clone https://github.com/phlawski/thea1200-stick.git`) or
 download it as a ZIP from the repository page.
 
 - [Build the stick]({{ site.baseurl }}{% link TUTORIAL.md %}): the step-by-step guide, from an
-  empty USB stick, an AmigaOS 3.2 CD and a CaffeineOS image to the first boot.
+  empty USB stick, an AmigaOS 3.2 CD and a games collection (CaffeineOS or
+  your own) to the first boot.
 - [Profiles]({{ site.baseurl }}{% link profiles.md %}): the emulator profiles and how to switch
   between them.
 - [Demos to watch]({{ site.baseurl }}{% link demos.md %}): how well each demo runs on the box.
@@ -63,4 +64,5 @@ It showed how the box reads its configuration from the stick and how to set up
 RTG, and the Amiberry GUI hotkey line in the profiles comes from it. Many
 thanks for the work and for sharing it.
 
-The games and demos come from [CaffeineOS](https://4everamiga.net/index.html).
+The guide uses the games and demos from [CaffeineOS](https://4everamiga.net/index.html).
+You can bring your own WHDLoad collection instead.

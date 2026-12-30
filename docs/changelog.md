@@ -7,6 +7,17 @@ nav_order: 5
 
 What changed, newest first. Dates are in the form year-month-day.
 
+## 2026-12-30: own games instead of CaffeineOS
+
+- Changed: the tutorial now treats the CaffeineOS image as optional. Section 2
+  describes the `Stuff/` folder layout, so you can fill it with your own
+  WHDLoad games and demos instead, and says where iGame and its libraries come
+  from in that case (GitHub release and Aminet).
+- Changed: `Setup-System` no longer stops when the optional iGame libraries
+  are not in `Share:igame`.
+- Added: a warning that Scan Repositories over an existing iGame list adds
+  every game a second time, and how to rebuild the list.
+
 ## 2026-12-30: 68020 JIT profile and clearer profile descriptions
 
 - Added: profile 5, `UseCleanAGARTGJIT` (`clean_agartgjit.cfg`): the first
