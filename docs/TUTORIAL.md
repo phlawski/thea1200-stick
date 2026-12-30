@@ -510,6 +510,9 @@ before you use it.
    the scan adds the games again, so every title shows twice, the second time
    as "Title [1]". To rebuild the list, delete its `gameslist.csv` first (this
    also loses play counts and favourites).
+   iGame's menu shortcuts (Right Amiga plus a letter) only work while the
+   pointer is outside the game list, because the list takes the key presses
+   first; park the pointer on the title bar.
 4. Switch profile from `USB:Profiles` (see `profiles/README.txt`), go back to
    the Carousel with the box button, and start the disk again.
 5. Shut the box down from the Carousel (Settings, Shutdown device), then check

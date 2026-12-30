@@ -17,6 +17,8 @@ What changed, newest first. Dates are in the form year-month-day.
   are not in `Share:igame`.
 - Added: a warning that Scan Repositories over an existing iGame list adds
   every game a second time, and how to rebuild the list.
+- Added: a note that iGame's Right Amiga menu shortcuts only work while the
+  pointer is outside the game list.
 
 ## 2026-12-30: 68020 JIT profile and clearer profile descriptions
 
